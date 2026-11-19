@@ -182,16 +182,7 @@ function handleAllLinksBtnClick(e) {
     (el) => el.href
   )
 
-  let firstTab
-
-  urls.forEach((url, index) => {
-    const tab = window.open(url, '_blank')
-
-    if (tab) {
-      tab.opener = null
-      if (index === 0) firstTab = tab
-    }
+  urls.forEach((url) => {
+    window.open(url, '_blank')
   })
-
-  firstTab?.focus()
 }
