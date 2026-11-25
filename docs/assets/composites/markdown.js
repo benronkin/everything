@@ -64,6 +64,7 @@ textarea {
 .markdown-editor {
   width: 100%;
   margin-bottom: 26px !important;
+  font-family: monospace !important;
 }
 .markdown-icons {
   display: flex;
