@@ -4,11 +4,14 @@ import { createInputGroup } from '../partials/inputGroup.js'
 import { createTextareaGroup } from '../partials/textareaGroup.js'
 
 const css = `
-.title-field-wrapper .title-field,
-.title-field-wrapper i {
-  font-size: 1.8rem;
-  line-height: 1.2;
+@media (min-width: 768px) {
+  .title-field-wrapper .title-field,
+  .title-field-wrapper i {
+    font-size: 1.8rem;
+    line-height: 1.2;
   }
+}
+
 .title-field-wrapper .title-field {
   border-bottom: 1px solid var(--gray0);
   font-weight: 500;
