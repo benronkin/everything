@@ -76,6 +76,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const mode = urlParams.get('mode')
     if (mode === 'edit') {
       document.getElementById('edit-note').click()
+      document.querySelector('.markdown-editor').focus()
       requestAnimationFrame(() => {
         document.getElementById('note-title').focus()
       })
