@@ -1,7 +1,6 @@
 import { injectStyle } from '../js/ui.js'
 import { createNavAvatar } from '../partials/navAvatar.js'
 import { createDiv } from '../partials/div.js'
-import { createHeader } from '../partials/header.js'
 import { createIcon } from '../partials/icon.js'
 import { createAnchor } from '../partials/anchor.js'
 import { state } from '../js/state.js'
@@ -65,61 +64,24 @@ nav .text-link {
 }
 `
 
+/**
+ *
+ */
 export function createNav(obj) {
   injectStyle(css)
 
   const el = document.createElement('nav')
 
-  if (obj.primaryIcon) {
-    build(el, obj)
-    react(el)
-  } else {
-    buildOld(el, obj)
-    react(el)
-    listen(el)
-  }
+  build(el, obj)
+  react(el)
 
   return el
-}
-
-/**
- * This should be sunset in favor of build()
- */
-function buildOld(el, obj) {
-  const containerEl = createDiv({ className: 'container' })
-  el.appendChild(containerEl)
-
-  const breadcrumbs = createDiv({ id: 'breadcrumbs' })
-  containerEl.appendChild(breadcrumbs)
-
-  breadcrumbs.appendChild(
-    createHeader({
-      id: 'bc-root',
-      type: 'h3',
-      html: [
-        createIcon({ classes: { primary: 'fa-home' } }),
-        createIcon({ classes: { primary: 'fa-chevron-right' } }),
-      ],
-    }),
-  )
-
-  const brandEl = createDiv({ className: 'brand' })
-  breadcrumbs.appendChild(brandEl)
-
-  brandEl.appendChild(createHeader({ type: 'h3' }))
-
-  if (obj.isHome) {
-    el.querySelector('#bc-root').innerHTML = obj.title
-  } else {
-    el.querySelector('.brand h3').innerHTML = obj.title
-  }
 }
 
 /**
  *
  */
 function build(el, obj) {
-  // containerEl also holds use avatar that gets created in react()
   const containerEl = createDiv({ className: 'container' })
   el.appendChild(containerEl)
   const breadcrumbs = createDiv({ id: 'breadcrumbs' })
@@ -128,7 +90,7 @@ function build(el, obj) {
   const homeIconLink = createAnchor({
     url: '../home/index.html',
     html: createIcon({ classes: { primary: 'fa-home' } }),
-    className: 'purple',
+    className: 'purple'
   })
   breadcrumbs.appendChild(homeIconLink)
 
@@ -140,28 +102,28 @@ function build(el, obj) {
     const homeTextLink = createAnchor({
       url: '../home/index.html',
       html: obj.primaryText,
-      className: 'text-link purple',
+      className: 'text-link purple'
     })
     breadcrumbs.appendChild(homeTextLink)
     return
   }
 
   const firstRightChevron = createIcon({
-    classes: { primary: 'fa-chevron-right' },
+    classes: { primary: 'fa-chevron-right' }
   })
   breadcrumbs.appendChild(firstRightChevron)
 
   const primaryIconLink = createAnchor({
     url: './index.html',
     html: createIcon({ classes: { primary: obj.primaryIcon } }),
-    className: 'purple',
+    className: 'purple'
   })
   breadcrumbs.appendChild(primaryIconLink)
 
   const primaryTextLink = createAnchor({
     url: './index.html',
     html: obj.primaryText,
-    className: 'text-link purple',
+    className: 'text-link purple'
   })
 
   if (!obj.secondaryIcon) {
@@ -173,13 +135,13 @@ function build(el, obj) {
   const secondaryParm = urlParams.get(obj.secondaryParam)
   if (secondaryParm) {
     const secondRightChevron = createIcon({
-      classes: { primary: 'fa-chevron-right' },
+      classes: { primary: 'fa-chevron-right' }
     })
     breadcrumbs.appendChild(secondRightChevron)
     breadcrumbs.appendChild(
       createIcon({
-        classes: { primary: obj.secondaryIcon, other: ['purple'] },
-      }),
+        classes: { primary: obj.secondaryIcon, other: ['purple'] }
+      })
     )
     return
   }
@@ -199,8 +161,8 @@ function react(el) {
         name: user.first_name,
         url: user.avatar,
         id: 'toggle-right-drawer',
-        color: user.color,
-      }),
+        color: user.color
+      })
     )
   })
 }
@@ -212,7 +174,7 @@ function listen(el) {
   el.querySelector('.brand').addEventListener('click', handleBrandClick)
   el.querySelector('#bc-root .fa-home').addEventListener(
     'click',
-    handleHomeClick,
+    handleHomeClick
   )
 }
 

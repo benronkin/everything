@@ -5,7 +5,9 @@ export function nav() {
   const { icon, label } = navList.find((i) => i.id === 'projects')
 
   const el = createNav({
-    title: `<i class="fa-solid ${icon}"></i> ${label}`,
+    primaryIcon: icon,
+    primaryText: label
   })
+
   return el
 }
