@@ -80,6 +80,13 @@ export const navList = [
     category: 'food'
   },
   {
+    icon: 'fa-utensils',
+    label: 'Diet',
+    url: 'diet/index.html',
+    id: 'diet',
+    category: 'food'
+  },
+  {
     icon: 'fa-book',
     label: 'Journal',
     url: 'journal/index.html',
