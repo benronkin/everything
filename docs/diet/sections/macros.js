@@ -2,12 +2,10 @@ import { injectStyle } from '../../assets/js/ui.js'
 import { state } from '../../assets/js/state.js'
 import { createDiv } from '../../assets/partials/div.js'
 import { createSpan } from '../../assets/partials/span.js'
-import { createHeader } from '../../assets/partials/header.js'
 import { macroTile } from './macroTile.js'
 
 const css = `
 #macros {
-  margin: 20px 0 30px;
   display: flex;
   gap: 20px;
   justify-content: space-between;
@@ -50,31 +48,33 @@ function renderMacros(docs) {
     fiber: Math.round(totals.fiber / daysInMonth)
   }
 
-  const monthYear = new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date())
-
   const wrapper = document.getElementById('macros-wrapper')
-  wrapper.appendChild(createHeader({ html: monthYear, type: 'h4' }))
+  wrapper.innerHTML = ''
 
   const group = createDiv({ id: 'macros' })
   wrapper.appendChild(group)
 
   const macros = [
-    { title: 'Avg kcal', unit: '', value: 'calories' },
-    { title: 'Avg protein', unit: 'g', value: 'protein' },
-    { title: 'Avg fat', unit: 'g', value: 'fat' },
-    { title: 'Avg Fiber', unit: 'g', value: 'fiber' }
+    {
+      dayTitle: 'Calories',
+      monthTitle: 'Avg kcal',
+      unit: '',
+      value: 'calories'
+    },
+    {
+      dayTitle: 'Protein',
+      monthTitle: 'Avg protein',
+      unit: 'g',
+      value: 'protein'
+    },
+    { dayTitle: 'Fat', monthTitle: 'Avg fat', unit: 'g', value: 'fat' },
+    { dayTitle: 'Fiber', monthTitle: 'Avg Fiber', unit: 'g', value: 'fiber' }
   ]
 
   macros.forEach((m) => {
-    group.appendChild(
-      macroTile(
-        `${String(avgs[m.value])} ${m.unit}`,
-        createSpan({ html: m.title })
-      )
-    )
+    const title = daysInMonth === 1 ? m.dayTitle : m.monthTitle
+
+    group.appendChild(macroTile(`${String(avgs[m.value])} ${m.unit}`, title))
   })
 }
 

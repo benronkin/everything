@@ -14,6 +14,14 @@ const css = `
   border-radius: var(--border-radius);
   flex: 1;
 }
+.macro-tile span {
+  text-align: center;
+  font-size: 70%;
+}
+.top-tile-wrapper {
+  display: flex;
+  gap: 10px;
+}
 `
 
 /**
@@ -22,9 +30,19 @@ const css = `
 export function macroTile(top, bottom, danger = false) {
   injectStyle(css)
 
+  const topArr = top.split(' ')
+  const metric = createHeader({ html: topArr[0] })
+  const g = createSpan({
+    html: topArr[1],
+    className: `${topArr[1] ? 'smaller' : 'hidden'}`
+  })
+
   const el = createDiv({
     className: 'macro-tile',
-    html: [createHeader({ html: top }), createSpan({ html: bottom })]
+    html: [
+      createHeader({ html: [metric, g], className: 'top-tile-wrapper' }),
+      createSpan({ html: bottom })
+    ]
   })
 
   if (danger) {

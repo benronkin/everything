@@ -1,5 +1,6 @@
 import { injectStyle } from '../../assets/js/ui.js'
 import { createDiv } from '../../assets/partials/div.js'
+import { createHeader } from '../../assets/partials/header.js'
 import { mainDocumentsList } from './mainDocumentsList.js'
 import { macros } from './macros.js'
 import { createSpan } from '../../assets/partials/span.js'
@@ -26,7 +27,16 @@ export function leftPanel() {
 }
 
 function build(el) {
-  el.appendChild(macros())
+  const monthYear = new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    year: 'numeric'
+  }).format(new Date())
+  el.appendChild(createHeader({ html: monthYear, type: 'h4' }))
+
+  const macrosEl = macros()
+  macrosEl.classList.add('mt-20')
+  macrosEl.classList.add('mb-20')
+  el.appendChild(macrosEl)
 
   el.appendChild(
     createDiv({

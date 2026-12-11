@@ -1,13 +1,13 @@
 import { state } from '../../assets/js/state.js'
 import { injectStyle, setMessage } from '../../assets/js/ui.js'
 import { createDiv } from '../../assets/partials/div.js'
+import { createFoodBox } from './foodBox.js'
+import { createFoodPicklist } from './foodPicklist.js'
 import { createHeader } from '../../assets/partials/header.js'
-import { createIcon } from '../../assets/partials/icon.js'
-import { createEntryGroup } from './entry.group.js'
+import { createInputGroup } from '../../assets/partials/inputGroup.js'
+import { macros } from './macros.js'
 import { createSpan } from '../../assets/partials/span.js'
 import { dangerZone } from './dangerZone.js'
-import { createMediaForm } from '../../assets/composites/media.form.js'
-import { mediaList } from '../../assets/composites/mediaList.js'
 
 const css = `
 #main-panel {
@@ -26,6 +26,10 @@ const css = `
   padding: 0;
   margin: 0;
   border-bottom: 1px dotted var(--gray1);
+}
+#main-panel #daily-header {
+  display: flex;
+  justify-content: space-between;
 }
 `
 
@@ -46,58 +50,55 @@ export function mainPanel() {
 function build(el) {
   // hide empty elements
   el.classList.add('hidden')
-  setMessage('Fetching journal entry...')
+  setMessage('Fetching diet entry...')
 
-  el.appendChild(createEntryGroup())
+  el.appendChild(macros())
 
-  const phw = createDiv({
-    id: 'media-header-wrapper',
-    className: 'flex mt-20 align-center'
-  })
-
-  el.appendChild(phw)
-
-  phw.appendChild(createHeader({ type: 'h4', html: 'Media' }))
-
-  phw.appendChild(
-    createIcon({
-      id: 'add-media-toggle',
-      classes: { primary: 'fa-camera', other: 'primary btn' }
+  el.appendChild(
+    createInputGroup({
+      id: 'diet-date',
+      type: 'date',
+      classes: { icon: 'fa-calendar', group: 'mt-30 mb-30' }
     })
   )
 
-  const upw = createDiv({
-    id: 'upload-media-wrapper'
-  })
+  el.appendChild(
+    createDiv({
+      id: 'daily-header',
+      className: 'mb-20',
+      html: [
+        createSpan({ html: 'FOOD / QUANTITY' }),
+        createSpan({ html: 'Kcal · P · F · Fib', className: 'smaller' })
+      ]
+    })
+  )
 
-  el.appendChild(upw)
-  upw.appendChild(createMediaForm())
+  el.appendChild(createDiv({ id: 'food-boxes-wrapper' }))
 
-  el.appendChild(mediaList())
+  el.appendChild(createFoodPicklist())
 
   el.appendChild(dangerZone())
 
   el.appendChild(createHeader({ type: 'h5', html: 'Id', className: 'mt-20' }))
 
-  el.appendChild(createSpan({ id: 'journal-id' }))
+  el.appendChild(createSpan({ id: 'diet-id' }))
 }
 
 function react(el) {
   state.on('main-documents', 'mainPanel', (docs) => {
     const doc = docs[0]
+    const foods = state.get('foods')
 
-    el.querySelector('#journal-location').value = doc.location
-    el.querySelector('.visit_date').setDateTime(doc.visit_date || '')
+    el.querySelector('#diet-date').value = doc.date
+    el.querySelector('#diet-id').insertHtml(doc.id)
 
-    el.querySelector('#journal-street').value = doc.street
-    el.querySelector('#journal-city').value = doc.city
-    el.querySelector('#journal-state').value = doc.state
-    el.querySelector('#journal-country').value = doc.country
-    el.querySelector('#journal-phone').value = doc.phone
-    el.querySelector('#journal-rating').selectByValue(doc.rating || '')
-    el.querySelector('#journal-notes').setValue(doc.notes)
-    el.querySelector('.markdown-wrapper').updateEditor(doc.notes)
-    el.querySelector('#journal-id').insertHtml(doc.id)
+    const foodBoxesWrapper = document.getElementById('food-boxes-wrapper')
+    foodBoxesWrapper.innerHTML = ''
+    for (const consumed of doc.foods) {
+      const food = foods.find((f) => f.id === consumed.id)
+      food.consumedQuantity = consumed.quantity
+      foodBoxesWrapper.appendChild(createFoodBox(food))
+    }
 
     // show filled elements
     el.classList.remove('hidden')
