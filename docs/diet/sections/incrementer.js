@@ -5,10 +5,16 @@ import { createIcon } from '../../assets/partials/icon.js'
 import { createInput } from '../../assets/partials/input.js'
 
 const css = `
+.incrementer {
+  border: 1px solid var(--gray2);
+  border-radius: var(--border-radius);
+  padding: 10px;
+}
 .incrementer-input {
   width: 50px;
-  margin: 0 10px;
+  margin: 0;
   text-align: center;
+  border-bottom: none;
 }
 `
 
@@ -32,15 +38,11 @@ export function createIncrementer(obj) {
  *
  */
 function build(el, { value }) {
-  el.appendChild(
-    createIcon({ classes: { primary: 'fa-minus', other: ['primary'] } })
-  )
+  el.appendChild(createIcon({ classes: { primary: 'fa-minus' } }))
 
   el.appendChild(createInput({ className: 'incrementer-input', value }))
 
-  el.appendChild(
-    createIcon({ classes: { primary: 'fa-plus', other: ['primary'] } })
-  )
+  el.appendChild(createIcon({ classes: { primary: 'fa-plus' } }))
 }
 
 /**

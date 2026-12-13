@@ -75,8 +75,6 @@ function build(el) {
 
   el.appendChild(createDiv({ id: 'food-boxes-wrapper' }))
 
-  el.appendChild(createFoodPicklist())
-
   el.appendChild(dangerZone())
 
   el.appendChild(createHeader({ type: 'h5', html: 'Id', className: 'mt-20' }))

@@ -1,26 +1,27 @@
+import { state } from '../../assets/js/state.js'
 import { injectStyle } from '../../assets/js/ui.js'
 import { createDiv } from '../../assets/partials/div.js'
-import { createSpan } from '../../assets/partials/span.js'
-import { createHeader } from '../../assets/partials/header.js'
+import { createRadioGroup } from '../../assets/partials/radioGroup.js'
+import { createSearchBox } from '../../assets/partials/searchbox.js'
+import { createFoodOption } from './foodOption.js'
 
 const css = `
-#food-picklist {
-  display: flex;
-  flex-direction: column;
+.foods-dishes-group {
+  justify-content: center; 
+}
+.foods-dishes-group button {
+  flex: 0;
 }
 `
 
 /**
  *
  */
-export function createFoodPicklist() {
+export function createFoodPicklist(el) {
   injectStyle(css)
 
-  const el = createDiv({
-    id: 'food-picklist'
-  })
-
   build(el)
+  react(el)
 
   return el
 }
@@ -29,5 +30,50 @@ export function createFoodPicklist() {
  *
  */
 function build(el) {
-  el.appendChild(createHeader({ html: 'SELECT FOOD', type: 'h3' }))
+  el.innerHTML = ''
+
+  const foodListWrapper = el.appendChild(createDiv({ id: 'food-list-wrapper' }))
+
+  foodListWrapper.appendChild(
+    createRadioGroup({
+      className: 'foods-dishes-group',
+      buttons: [
+        { id: 'foods-radio', html: 'FOODS', className: 'active' },
+        { id: 'dishes-radio', html: 'DISHES' }
+      ]
+    })
+  )
+
+  foodListWrapper.appendChild(
+    createSearchBox({
+      id: 'search-foods-input',
+      placeholder: 'Search food catalog',
+      className: 'mt-30 mb-30'
+    })
+  )
+
+  const foodOptionsWrapper = el.appendChild(
+    createDiv({ id: 'food-options-wrapper' })
+  )
+
+  for (const food of state.get('foods')) {
+    foodOptionsWrapper.appendChild(createFoodOption(food))
+  }
+}
+
+/**
+ *
+ */
+function react(el) {
+  state.on('button-click:foods-radio', 'foodPicklist', ({ id }) => {
+    if (document.getElementById(id).classList.contains('active')) return
+    document.getElementById('search-foods-input').placeholder =
+      'Search food catalog'
+  })
+
+  state.on('button-click:dishes-radio', 'foodPicklist', ({ id }) => {
+    if (document.getElementById(id).classList.contains('active')) return
+    document.getElementById('search-foods-input').placeholder =
+      'Search dish list'
+  })
 }

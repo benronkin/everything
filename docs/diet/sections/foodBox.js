@@ -33,7 +33,7 @@ const css = `
 }
 .incrementer-caption-wrapper {
   display: flex;
-  gap: 20px;
+  gap: 10px;
   align-items: center;
 }
 `

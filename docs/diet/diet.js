@@ -4,8 +4,10 @@ import { toolbar } from './sections/toolbar.js'
 import { createRightDrawer } from '../assets/partials/rightDrawer.js'
 import { mainPanel } from './sections/mainPanel.js'
 import { createDiv } from '../assets/partials/div.js'
+import { createFoodMainEntry } from './sections/foodMainEntry.js'
 import { createFooter } from '../assets/composites/footer.js'
 import { handleTokenQueryParam } from '../assets/js/io.js'
+import { handlRightDrawerState } from '../assets/js/ui.js'
 import { getMe } from '../users/users.api.js'
 import { setMessage } from '../assets/js/ui.js'
 import { fetchEntry, updateDiet } from './diet.api.js'
@@ -49,6 +51,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 })
 
+/**
+ *
+ */
 async function build() {
   document.title = 'Diet | Everything App'
   const body = document.body
@@ -68,18 +73,38 @@ async function build() {
   wrapperEl.appendChild(createFooter())
 }
 
+/**
+ *
+ */
 function react() {
+  // for dev mainly
+  state.on('app-mode', 'toolbar', (mode) => {
+    if (mode === 'left-panel') return
+    const urlParams = new URLSearchParams(window.location.search)
+    const openDrawer = urlParams.get('drawer')
+    if (openDrawer !== 'open') return
+    handlRightDrawerState('food')
+    if (state.get('right-drawer-use') === 'food') {
+      createFoodMainEntry(document.getElementById('right-drawer'))
+    }
+  })
+
+  state.on('icon-click:add-food', 'diet', () => {
+    handlRightDrawerState('food')
+    if (state.get('right-drawer-use') === 'food') {
+      createFoodMainEntry(document.getElementById('right-drawer'))
+    }
+  })
+
   state.on('field-changed', 'diet', handleFieldChange)
 }
 
+/**
+ *
+ */
 async function handleFieldChange(el) {
   const section = el.name
   let value = el.value
-
-  if (['file', 'password', 'caption'].includes(section)) {
-    console.log('Ignoring non-field')
-    return
-  }
 
   const id = state.get('active-doc')
   const docs = [...state.get('main-documents')]

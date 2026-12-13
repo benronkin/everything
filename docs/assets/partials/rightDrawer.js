@@ -50,7 +50,7 @@ const css = `
   -webkit-overflow-scrolling: touch;   /* smooth momentum scroll on iOS */
   z-index: 1000;
   background: var(--gray1);
-  width: 250px;
+  width: 330px;
   box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3);
   transition: all 300ms ease;
   transform: translateX(100%);
@@ -87,7 +87,7 @@ export function createRightDrawer() {
   const el = createList({
     id: 'right-drawer',
     className: 'nav',
-    itemClass: 'list-item',
+    itemClass: 'list-item'
   })
 
   listen(el)
