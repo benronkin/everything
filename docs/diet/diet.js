@@ -35,7 +35,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       getMe()
     ])
 
-    state.set('foods', foods)
+    state.set(
+      'foods',
+      foods.sort((a, b) => a.title.localeCompare(b.title))
+    )
     state.set('main-documents', [diet])
     state.set('app-mode', 'main-panel')
     state.set('active-doc', id)
@@ -97,6 +100,8 @@ function react() {
   })
 
   state.on('field-changed', 'diet', handleFieldChange)
+
+  state.on('add-food-click', 'diet', handleAddFoodClick)
 }
 
 /**
@@ -114,4 +119,11 @@ async function handleFieldChange(el) {
 
   updateDiet({ id, section, value })
   setMessage('Saved', { type: 'quiet' })
+}
+
+/**
+ *
+ */
+function handleAddFoodClick(options) {
+  console.log('options', options)
 }
