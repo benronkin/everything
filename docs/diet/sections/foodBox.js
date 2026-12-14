@@ -93,10 +93,13 @@ function build(el, obj) {
   const rightWrapper = createDiv({ className: 'right-food-box' })
   el.appendChild(rightWrapper)
 
-  rightWrapper.appendChild(createFoodMacros(el.id))
-  rightWrapper.appendChild(
+  rightWrapper.appendChild(createFoodMacros({ id: el.id }))
+  const closeIcon = rightWrapper.appendChild(
     createIcon({ classes: { primary: 'fa-close smaller' } })
   )
+  closeIcon.addEventListener('click', () => {
+    state.set('food-box-close-click', { id: el.id })
+  })
 }
 
 /**

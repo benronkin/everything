@@ -13,6 +13,7 @@ export function createFoodManual(el) {
   injectStyle(css)
 
   build(el)
+  listen(el)
 
   return el
 }
@@ -74,4 +75,27 @@ function build(el) {
       value: manual?.fiber || ''
     })
   )
+}
+
+/**
+ *
+ */
+function listen(el) {
+  el.querySelectorAll('input').forEach((input) =>
+    input.addEventListener('input', () => handleInput(el))
+  )
+}
+
+/**
+ *
+ */
+function handleInput(el) {
+  const manual = {
+    calories: parseInt(el.querySelector('#input-calories').value),
+    protein: parseInt(el.querySelector('#input-protein').value),
+    fat: parseInt(el.querySelector('#input-fat').value),
+    fiber: parseInt(el.querySelector('#input-fiber').value)
+  }
+
+  state.set('manual-changed', manual)
 }

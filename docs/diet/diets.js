@@ -28,7 +28,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     react()
 
-    const [{ foods, diet }, { user }] = await Promise.all([getDiet(), getMe()])
+    let [{ foods, diet }, { user }] = await Promise.all([getDiet(), getMe()])
+
+    diet = diet.map((d) => {
+      d.foods = JSON.parse(d.foods)
+      d.manual = JSON.parse(d.manual)
+      return d
+    })
 
     state.set('foods', foods)
     state.set('main-documents', diet)

@@ -29,7 +29,7 @@ export function macros() {
 /**
  *
  */
-function react(el) {
+function react() {
   state.on('main-documents', 'macros', renderMacros)
 }
 
@@ -83,9 +83,7 @@ function renderMacros(docs) {
 function totalMacros(docs) {
   const foods = state.get('foods')
   const consumedFoods = docs.flatMap((doc) => {
-    const _ = (
-      typeof doc.foods === 'string' ? JSON.parse(doc.foods) : doc.foods
-    ).map((food) => totalFoodMacros(food, foods))
+    const _ = doc.foods.map((food) => totalFoodMacros(food, foods))
     return _
   })
 
@@ -94,22 +92,18 @@ function totalMacros(docs) {
     protein: manualProtein,
     fat: manualFat,
     fiber: manualFiber
-  } = docs
-    .map((doc) => {
-      const manual =
-        typeof doc.manual === 'string' ? JSON.parse(doc.manual) : doc.manual
-      return manual
-    })
-    .reduce(
-      (acc, cur) => {
-        acc.calories += cur?.calories || 0
-        acc.protein += cur?.protein || 0
-        acc.fat += cur?.fat || 0
-        acc.fiber += cur?.fiber || 0
-        return acc
-      },
-      { calories: 0, protein: 0, fat: 0, fiber: 0 }
-    )
+  } = docs.reduce(
+    (acc, cur) => {
+      acc.calories += cur?.manual?.calories || 0
+      acc.protein += cur?.manual?.protein || 0
+      acc.fat += cur?.manual?.fat || 0
+      acc.fiber += cur?.manual?.fiber || 0
+      return acc
+    },
+    { calories: 0, protein: 0, fat: 0, fiber: 0 }
+  )
+
+  console.log('manualCalories', manualCalories)
 
   const totals = consumedFoods.reduce(
     (acc, cur) => {

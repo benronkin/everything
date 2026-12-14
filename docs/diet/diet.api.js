@@ -39,10 +39,11 @@ export async function getDiet() {
 /**
  *
  */
-export async function updateDiet({ id, foods }) {
+export async function updateDiet({ id, field, value }) {
   const resp = postWebAppJson(`${url}/update`, {
     id,
-    foods
+    field,
+    value
   })
   return resp
 }

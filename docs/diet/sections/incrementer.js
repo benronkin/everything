@@ -73,7 +73,7 @@ function handleIncrementClick(el, increment) {
   value += increment
   if (value < 0) value = 0
   inputEl.value = value
-  state.set('incrementer-change', { value, parentId: el.dataset.parentId })
+  state.set('incrementer-changed', { value, parentId: el.dataset.parentId })
 }
 
 /**
@@ -81,5 +81,5 @@ function handleIncrementClick(el, increment) {
  */
 function handleInputChange(e, el) {
   const value = e.target.value
-  state.set('incrementer-change', { value, parentId: el.dataset.parentId })
+  state.set('incrementer-changed', { value, parentId: el.dataset.parentId })
 }

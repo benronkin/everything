@@ -30,12 +30,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     const urlParams = new URLSearchParams(window.location.search)
     const id = urlParams.get('id')
 
-    const [{ foods, diet }, { user }] = await Promise.all([
+    let [{ foods, diet }, { user }] = await Promise.all([
       fetchEntry(id),
       getMe()
     ])
 
-    diet.foods = JSON.parse(diet.foods)
+    diet = diet.map((d) => {
+      d.foods = JSON.parse(d.foods)
+      d.manual = JSON.parse(d.manual)
+      return d
+    })
+
+    foods = JSON.parse(foods)
 
     state.set('dishes', [
       { id: 'ev0001', title: 'Breakfast' },
@@ -47,7 +53,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       'foods',
       foods.sort((a, b) => a.title.localeCompare(b.title))
     )
-    console.log('setting main documents')
     state.set('main-documents', [diet])
     state.set('app-mode', 'main-panel')
     state.set('active-doc', id)
@@ -119,7 +124,11 @@ function react() {
 
   state.on('add-food-click', 'diet', handleFoodOptionClick)
 
-  state.on('incrementer-change', 'diet', handleFoodIncrementer)
+  state.on('incrementer-changed', 'diet', handleFoodIncrementer)
+
+  state.on('food-box-close-click', 'diet', handleFoodBoxDelete)
+
+  state.on('manual-changed', 'diet', handleManualChange)
 }
 
 /**
@@ -136,6 +145,7 @@ function handleFoodOptionClick({ id, title, base_amount }) {
   }
 
   state.set('main-documents', [doc])
+  updateDiet({ id, section: 'foods', value: JSON.stringify(doc.foods) })
 }
 
 /**
@@ -146,4 +156,25 @@ function handleFoodIncrementer({ parentId: id, value }) {
   const existingFood = doc.foods.find((f) => f.id === id)
   existingFood.quantity = value
   state.set('main-documents', [doc])
+  updateDiet({ id, section: 'foods', value: JSON.stringify(doc.foods) })
+}
+
+/**
+ *
+ */
+function handleManualChange(manual) {
+  const doc = state.get('main-documents')[0]
+  doc.manual = manual
+  state.set('main-documents', [doc])
+  updateDiet({ id: doc.id, section: 'manual', value: JSON.stringify(manual) })
+}
+
+/**
+ *
+ */
+function handleFoodBoxDelete({ id }) {
+  const doc = state.get('main-documents')[0]
+  doc.foods = doc.foods.filter((f) => f.id !== id)
+  state.set('main-documents', [doc])
+  updateDiet({ id, section: 'foods', value: JSON.stringify(doc.foods) })
 }
