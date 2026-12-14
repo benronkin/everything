@@ -35,6 +35,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       getMe()
     ])
 
+    diet.foods = JSON.parse(diet.foods)
+
     state.set('dishes', [
       { id: 'ev0001', title: 'Breakfast' },
       { id: 'ev0001', title: 'Pizza' },
@@ -45,6 +47,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       'foods',
       foods.sort((a, b) => a.title.localeCompare(b.title))
     )
+    console.log('setting main documents')
     state.set('main-documents', [diet])
     state.set('app-mode', 'main-panel')
     state.set('active-doc', id)
@@ -114,31 +117,33 @@ function react() {
     }
   })
 
-  state.on('field-changed', 'diet', handleFieldChange)
+  state.on('add-food-click', 'diet', handleFoodOptionClick)
 
-  state.on('add-food-click', 'diet', handleAddFoodClick)
+  state.on('incrementer-change', 'diet', handleFoodIncrementer)
 }
 
 /**
  *
  */
-async function handleFieldChange(el) {
-  const section = el.name
-  let value = el.value
+function handleFoodOptionClick({ id, title, base_amount }) {
+  const doc = state.get('main-documents')[0]
+  const existingFood = doc.foods.find((f) => f.id === id)
 
-  const id = state.get('active-doc')
-  const docs = [...state.get('main-documents')]
-  const idx = docs.findIndex((d) => d.id === id)
-  docs[idx][section] = value
-  state.set('main-documents', docs)
+  if (existingFood) {
+    existingFood.quantity += base_amount
+  } else {
+    doc.foods.unshift({ id, title, quantity: base_amount })
+  }
 
-  updateDiet({ id, section, value })
-  setMessage('Saved', { type: 'quiet' })
+  state.set('main-documents', [doc])
 }
 
 /**
  *
  */
-function handleAddFoodClick(options) {
-  console.log('options', options)
+function handleFoodIncrementer({ parentId: id, value }) {
+  const doc = state.get('main-documents')[0]
+  const existingFood = doc.foods.find((f) => f.id === id)
+  existingFood.quantity = value
+  state.set('main-documents', [doc])
 }

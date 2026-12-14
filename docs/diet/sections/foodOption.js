@@ -11,6 +11,9 @@ const css = `
   padding: 15px 0;
   border-top: 1px solid var(--gray0);
 }
+.food-option-wrapper .fa-plus {
+  cursor: pointer;
+}
 `
 
 /**

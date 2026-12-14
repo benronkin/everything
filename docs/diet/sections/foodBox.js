@@ -82,7 +82,8 @@ function build(el, obj) {
   incrementerCaptionWrapper.appendChild(
     createIncrementer({
       value: obj.consumedQuantity,
-      increment: obj.increment
+      increment: obj.increment,
+      parentId: el.id
     })
   )
   incrementerCaptionWrapper.appendChild(
@@ -92,7 +93,7 @@ function build(el, obj) {
   const rightWrapper = createDiv({ className: 'right-food-box' })
   el.appendChild(rightWrapper)
 
-  rightWrapper.appendChild(createFoodMacros(obj))
+  rightWrapper.appendChild(createFoodMacros(el.id))
   rightWrapper.appendChild(
     createIcon({ classes: { primary: 'fa-close smaller' } })
   )

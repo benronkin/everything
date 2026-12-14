@@ -28,6 +28,8 @@ export function createIncrementer(obj) {
     className: 'incrementer'
   })
 
+  el.dataset.parentId = obj.parentId || 'parent_id_missing'
+
   build(el, obj)
   listen(el, obj)
 
@@ -57,9 +59,8 @@ function listen(el, { increment }) {
     handleIncrementClick(el, increment)
   )
 
-  el.querySelector('.incrementer-input').addEventListener(
-    'input',
-    handleInputChange
+  el.querySelector('.incrementer-input').addEventListener('input', (e) =>
+    handleInputChange(e, el)
   )
 }
 
@@ -72,13 +73,13 @@ function handleIncrementClick(el, increment) {
   value += increment
   if (value < 0) value = 0
   inputEl.value = value
-  inputEl.dispatchEvent(new Event('change'))
+  state.set('incrementer-change', { value, parentId: el.dataset.parentId })
 }
 
 /**
  *
  */
-function handleInputChange(e) {
+function handleInputChange(e, el) {
   const value = e.target.value
-  state.set('incrementer-change', value)
+  state.set('incrementer-change', { value, parentId: el.dataset.parentId })
 }

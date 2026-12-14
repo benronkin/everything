@@ -83,10 +83,10 @@ function renderMacros(docs) {
 function totalMacros(docs) {
   const foods = state.get('foods')
   const consumedFoods = docs.flatMap((doc) => {
-    doc.foods = (
+    const _ = (
       typeof doc.foods === 'string' ? JSON.parse(doc.foods) : doc.foods
     ).map((food) => totalFoodMacros(food, foods))
-    return doc.foods
+    return _
   })
 
   const {
@@ -110,8 +110,6 @@ function totalMacros(docs) {
       },
       { calories: 0, protein: 0, fat: 0, fiber: 0 }
     )
-
-  console.log('manualCalories', manualCalories)
 
   const totals = consumedFoods.reduce(
     (acc, cur) => {
