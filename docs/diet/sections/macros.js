@@ -1,7 +1,6 @@
 import { injectStyle } from '../../assets/js/ui.js'
 import { state } from '../../assets/js/state.js'
 import { createDiv } from '../../assets/partials/div.js'
-import { createSpan } from '../../assets/partials/span.js'
 import { macroTile } from './macroTile.js'
 
 const css = `
@@ -90,6 +89,30 @@ function totalMacros(docs) {
     return doc.foods
   })
 
+  const {
+    calories: manualCalories,
+    protein: manualProtein,
+    fat: manualFat,
+    fiber: manualFiber
+  } = docs
+    .map((doc) => {
+      const manual =
+        typeof doc.manual === 'string' ? JSON.parse(doc.manual) : doc.manual
+      return manual
+    })
+    .reduce(
+      (acc, cur) => {
+        acc.calories += cur?.calories || 0
+        acc.protein += cur?.protein || 0
+        acc.fat += cur?.fat || 0
+        acc.fiber += cur?.fiber || 0
+        return acc
+      },
+      { calories: 0, protein: 0, fat: 0, fiber: 0 }
+    )
+
+  console.log('manualCalories', manualCalories)
+
   const totals = consumedFoods.reduce(
     (acc, cur) => {
       acc.calories += cur.calories
@@ -98,7 +121,12 @@ function totalMacros(docs) {
       acc.fiber += cur.fiber
       return acc
     },
-    { calories: 0, protein: 0, fat: 0, fiber: 0 }
+    {
+      calories: manualCalories,
+      protein: manualProtein,
+      fat: manualFat,
+      fiber: manualFiber
+    }
   )
 
   return totals

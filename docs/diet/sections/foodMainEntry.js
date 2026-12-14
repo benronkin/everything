@@ -15,10 +15,10 @@ const css = `
 /**
  *
  */
-export function createFoodMainEntry(el) {
+export function createFoodMainEntry(el, options) {
   injectStyle(css)
 
-  build(el)
+  build(el, options)
   react(el)
 
   return el
@@ -27,7 +27,7 @@ export function createFoodMainEntry(el) {
 /**
  *
  */
-function build(el) {
+function build(el, options) {
   el.innerHTML = ''
 
   const mainEntryWrapper = el.appendChild(
@@ -39,8 +39,16 @@ function build(el) {
   mainEntryWrapper.appendChild(
     createRadioGroup({
       buttons: [
-        { id: 'picklist-radio', html: 'PICKLIST', className: 'active' },
-        { id: 'manual-radio', html: 'MANUAL' }
+        {
+          id: 'picklist-radio',
+          html: 'PICKLIST',
+          className: `${options?.mode === 'picklist' || !options?.mode ? 'active' : ''}`
+        },
+        {
+          id: 'manual-radio',
+          html: 'MANUAL',
+          className: `${options?.mode === 'manual' ? 'active' : ''}`
+        }
       ],
       className: 'mt-20 mb-20'
     })
@@ -49,17 +57,27 @@ function build(el) {
   const mainEntryLoadingDock = mainEntryWrapper.appendChild(
     createDiv({ id: 'main-entry-loading-dock' })
   )
-  createFoodPicklist(mainEntryLoadingDock)
+
+  if (options?.mode === 'manual') {
+    createFoodManual(mainEntryLoadingDock, options)
+  } else {
+    createFoodPicklist(mainEntryLoadingDock)
+  }
 }
 
 /**
  *
  */
 function react(el) {
-  state.on('button-click:picklist-radio', 'foodMainEntry', () => {
-    createFoodPicklist(document.getElementById('main-food-entry-wrapper'))
+  state.on('button-click:picklist-radio', 'foodMainEntry', ({ id }) => {
+    if (document.getElementById(id).classList.contains('active')) return
+
+    createFoodPicklist(document.getElementById('main-entry-loading-dock'))
   })
-  state.on('button-click:manual-radio', 'foodMainEntry', () => {
-    createFoodManual(document.getElementById('main-food-entry-wrapper'))
+
+  state.on('button-click:manual-radio', 'foodMainEntry', ({ id }) => {
+    if (document.getElementById(id).classList.contains('active')) return
+
+    createFoodManual(document.getElementById('main-entry-loading-dock'))
   })
 }

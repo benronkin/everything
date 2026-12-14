@@ -4,6 +4,7 @@ import { createDiv } from '../../assets/partials/div.js'
 import { createRadioGroup } from '../../assets/partials/radioGroup.js'
 import { createSearchBox } from '../../assets/partials/searchbox.js'
 import { createFoodOption } from './foodOption.js'
+import { createDishOption } from './dishOption.js'
 
 const css = `
 .foods-dishes-group {
@@ -67,13 +68,25 @@ function build(el) {
 function react(el) {
   state.on('button-click:foods-radio', 'foodPicklist', ({ id }) => {
     if (document.getElementById(id).classList.contains('active')) return
+
     document.getElementById('search-foods-input').placeholder =
       'Search food catalog'
+    const optionsWrapper = document.getElementById('food-options-wrapper')
+    optionsWrapper.innerHTML = ''
+    for (const food of state.get('foods')) {
+      optionsWrapper.appendChild(createFoodOption(food))
+    }
   })
 
   state.on('button-click:dishes-radio', 'foodPicklist', ({ id }) => {
     if (document.getElementById(id).classList.contains('active')) return
     document.getElementById('search-foods-input').placeholder =
       'Search dish list'
+
+    const optionsWrapper = document.getElementById('food-options-wrapper')
+    optionsWrapper.innerHTML = ''
+    for (const dish of state.get('dishes')) {
+      optionsWrapper.appendChild(createDishOption(dish))
+    }
   })
 }

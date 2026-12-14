@@ -2,9 +2,9 @@ import { state } from '../../assets/js/state.js'
 import { injectStyle, setMessage } from '../../assets/js/ui.js'
 import { createDiv } from '../../assets/partials/div.js'
 import { createFoodBox } from './foodBox.js'
-import { createFoodPicklist } from './foodPicklist.js'
 import { createHeader } from '../../assets/partials/header.js'
 import { createInputGroup } from '../../assets/partials/inputGroup.js'
+import { createManualBox } from './manualBox.js'
 import { macros } from './macros.js'
 import { createSpan } from '../../assets/partials/span.js'
 import { dangerZone } from './dangerZone.js'
@@ -96,6 +96,14 @@ function react(el) {
       const food = foods.find((f) => f.id === consumed.id)
       food.consumedQuantity = consumed.quantity
       foodBoxesWrapper.appendChild(createFoodBox(food))
+    }
+
+    if (doc.manual) {
+      const manual =
+        typeof doc.manual === 'string' ? JSON.parse(doc.manual) : doc.manual
+      if (Object.values(manual).some((value) => Number(value) !== 0)) {
+        foodBoxesWrapper.appendChild(createManualBox(manual))
+      }
     }
 
     // show filled elements

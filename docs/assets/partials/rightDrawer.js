@@ -102,7 +102,8 @@ function listen(el) {
   document.querySelector('body').addEventListener('click', (e) => {
     if (
       !e.target.closest('#right-drawer') &&
-      !e.target.closest('#toggle-right-drawer')
+      !e.target.closest('#toggle-right-drawer') &&
+      !e.target.closest('button')
     )
       handlRightDrawerState('close')
   })

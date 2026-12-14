@@ -35,6 +35,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       getMe()
     ])
 
+    state.set('dishes', [
+      { id: 'ev0001', title: 'Breakfast' },
+      { id: 'ev0001', title: 'Pizza' },
+      { id: 'ev0001', title: 'Soup' }
+    ])
+
     state.set(
       'foods',
       foods.sort((a, b) => a.title.localeCompare(b.title))
@@ -96,6 +102,15 @@ function react() {
     handlRightDrawerState('food')
     if (state.get('right-drawer-use') === 'food') {
       createFoodMainEntry(document.getElementById('right-drawer'))
+    }
+  })
+
+  state.on('manual-box-click', 'diet', () => {
+    handlRightDrawerState('food')
+    if (state.get('right-drawer-use') === 'food') {
+      createFoodMainEntry(document.getElementById('right-drawer'), {
+        mode: 'manual'
+      })
     }
   })
 
