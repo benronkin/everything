@@ -8,8 +8,7 @@ const url = `${state.const('APP_URL')}/diet`
  */
 export async function createDiet() {
   const resp = await getWebApp(`${url}/create`)
-  const { data } = resp
-  return { id: data.id }
+  return resp
 }
 
 /**
@@ -39,10 +38,10 @@ export async function getDiet() {
 /**
  *
  */
-export async function updateDiet({ id, field, value }) {
+export async function updateDiet({ id, section, value }) {
   const resp = postWebAppJson(`${url}/update`, {
     id,
-    field,
+    section,
     value
   })
   return resp

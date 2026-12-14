@@ -39,6 +39,10 @@ function react(el) {
       'hidden',
       mode === 'left-panel'
     )
+    el.querySelector('#copy-diet').classList.toggle(
+      'hidden',
+      mode === 'left-panel'
+    )
   })
 }
 
@@ -59,6 +63,13 @@ function getControls() {
       classes: { primary: 'fa-plus', other: ['primary'] },
       title: 'Add food',
       skipMenu: true,
+      mobileOnly: false
+    },
+    {
+      id: 'copy-diet',
+      classes: { primary: 'fa-clipboard', other: ['primary'] },
+      title: 'Copy diet',
+      skipMenu: false,
       mobileOnly: false
     }
   ]

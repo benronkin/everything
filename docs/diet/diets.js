@@ -78,7 +78,7 @@ async function build() {
 }
 
 function react() {
-  state.on('icon-click:add-entry', 'diets', reactCreateDiet)
+  state.on('icon-click:add-diet', 'diets', reactCreateDiet)
 }
 
 /**
@@ -90,12 +90,12 @@ async function reactCreateDiet({ id: btnId }) {
 
   setMessage('Creating a new diet entry...')
 
-  const { id, error } = await createDiet()
+  const { item, error } = await createDiet()
 
   if (error) {
     console.error(`Diet server error: ${error}`)
     return
   }
 
-  window.location.href = `./diet.html?id=${id}`
+  window.location.href = `./diet.html?id=${item.id}`
 }

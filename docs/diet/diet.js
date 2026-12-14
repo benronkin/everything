@@ -35,13 +35,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       getMe()
     ])
 
-    diet = diet.map((d) => {
-      d.foods = JSON.parse(d.foods)
-      d.manual = JSON.parse(d.manual)
-      return d
-    })
-
-    foods = JSON.parse(foods)
+    diet.foods = JSON.parse(diet.foods)
+    diet.manual = JSON.parse(diet.manual)
 
     state.set('dishes', [
       { id: 'ev0001', title: 'Breakfast' },
@@ -129,6 +124,8 @@ function react() {
   state.on('food-box-close-click', 'diet', handleFoodBoxDelete)
 
   state.on('manual-changed', 'diet', handleManualChange)
+
+  state.on('icon-click:copy-diet', 'diet', handleCopyDiet)
 }
 
 /**
@@ -145,7 +142,7 @@ function handleFoodOptionClick({ id, title, base_amount }) {
   }
 
   state.set('main-documents', [doc])
-  updateDiet({ id, section: 'foods', value: JSON.stringify(doc.foods) })
+  updateDiet({ id: doc.id, section: 'foods', value: JSON.stringify(doc.foods) })
 }
 
 /**
@@ -156,7 +153,7 @@ function handleFoodIncrementer({ parentId: id, value }) {
   const existingFood = doc.foods.find((f) => f.id === id)
   existingFood.quantity = value
   state.set('main-documents', [doc])
-  updateDiet({ id, section: 'foods', value: JSON.stringify(doc.foods) })
+  updateDiet({ id: doc.id, section: 'foods', value: JSON.stringify(doc.foods) })
 }
 
 /**
@@ -176,5 +173,42 @@ function handleFoodBoxDelete({ id }) {
   const doc = state.get('main-documents')[0]
   doc.foods = doc.foods.filter((f) => f.id !== id)
   state.set('main-documents', [doc])
-  updateDiet({ id, section: 'foods', value: JSON.stringify(doc.foods) })
+
+  updateDiet({
+    id: doc.id,
+    section: 'foods',
+    value: JSON.stringify(doc.foods)
+  })
+}
+
+/**
+ *
+ */
+function handleCopyDiet() {
+  const doc = state.get('main-documents')[0]
+  const foodsLookup = state.get('foods')
+
+  const copy = doc.foods.map((df) => {
+    const lf = foodsLookup.find((_) => _.id === df.id)
+    const factor = df.quantity / lf.base_amount
+    return {
+      title: lf.title,
+      quantity: df.quantity,
+      base_unit: lf.base_unit,
+      calories: lf.calories * factor,
+      protein: lf.protein * factor,
+      fat: lf.fat * factor,
+      fiber: lf.fiber * factor
+    }
+  })
+
+  copy.push({
+    title: 'Manual entry',
+    ...doc.manual
+  })
+
+  navigator.clipboard.writeText(JSON.stringify(copy)).catch((err) => {
+    console.error('Clipboard write failed:', err)
+  })
+  setMessage('Diet copied')
 }

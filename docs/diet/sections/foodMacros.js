@@ -79,11 +79,11 @@ function populateFoodMacros(el) {
   const food = foods.find((f) => f.id === el.dataset.parentId)
 
   const changedFood = doc.foods.find((f) => f.id === el.dataset.parentId)
-  // if (!changedFood) {
-  //   console.log(el.dataset.parentId)
-  //   throw new Error('Unable to locate food with id: ')
-  //   return
-  // }
+
+  if (!changedFood) {
+    console.log('Food was deleted yet its state callback still fired')
+    return
+  }
 
   const factor = changedFood.quantity / food.base_amount
 

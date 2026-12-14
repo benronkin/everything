@@ -87,7 +87,7 @@ function react(el) {
     const doc = docs[0]
     const foods = state.get('foods')
 
-    el.querySelector('#diet-date').value = doc.date
+    el.querySelector('#diet-date').value = doc.date.split('T')[0]
     el.querySelector('#diet-id').insertHtml(doc.id)
 
     const foodBoxesWrapper = document.getElementById('food-boxes-wrapper')
