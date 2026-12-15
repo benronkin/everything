@@ -44,6 +44,6 @@ function build(el, options) {
     createIcon({ classes: { primary: 'fa-plus', other: ['primary'] } })
   )
   btn.addEventListener('click', () => {
-    state.set('add-food-click', options)
+    state.set('add-dish-click', options)
   })
 }

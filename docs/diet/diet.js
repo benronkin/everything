@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       date = new Date().toISOString().split('T')[0]
     }
 
-    let [{ foods, diet }, { user }] = await Promise.all([
+    let [{ foods, diet, dishes }, { user }] = await Promise.all([
       fetchEntry({ id, date }),
       getMe()
     ])
@@ -46,11 +46,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     diet.foods = JSON.parse(diet.foods)
     diet.manual = JSON.parse(diet.manual)
 
-    state.set('dishes', [
-      { id: 'ev0001', title: 'Breakfast' },
-      { id: 'ev0001', title: 'Pizza' },
-      { id: 'ev0001', title: 'Soup' }
-    ])
+    dishes = dishes.map((dish) => {
+      dish.foods = JSON.parse(dish.foods)
+      return dish
+    })
+
+    state.set('dishes', dishes)
 
     state.set(
       'foods',
@@ -127,6 +128,8 @@ function react() {
 
   state.on('add-food-click', 'diet', handleFoodOptionClick)
 
+  state.on('add-dish-click', 'diet', handleDishOptionClick)
+
   state.on('incrementer-changed', 'diet', handleFoodIncrementer)
 
   state.on('food-box-close-click', 'diet', handleFoodBoxDelete)
@@ -151,6 +154,20 @@ function handleFoodOptionClick({ id, title, base_amount }) {
 
   state.set('main-documents', [doc])
   updateDiet({ id: doc.id, section: 'foods', value: JSON.stringify(doc.foods) })
+}
+
+/**
+ *
+ */
+function handleDishOptionClick({ foods }) {
+  for (let i = foods.length - 1; i >= 0; i--) {
+    const { id, title, quantity } = foods[i]
+    handleFoodOptionClick({
+      id,
+      title,
+      base_amount: quantity
+    })
+  }
 }
 
 /**
