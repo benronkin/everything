@@ -137,6 +137,18 @@ function react() {
   state.on('manual-changed', 'diet', handleManualChange)
 
   state.on('icon-click:copy-diet', 'diet', handleCopyDiet)
+
+  state.on('simulation-done', 'diet', () => {
+    window.location.reload()
+  })
+}
+
+/**
+ *
+ */
+function isSimulationOff() {
+  const simIcon = document.getElementById('simulate-diet')
+  return !simIcon.classList.contains('active')
 }
 
 /**
@@ -153,7 +165,14 @@ function handleFoodOptionClick({ id, title, base_amount }) {
   }
 
   state.set('main-documents', [doc])
-  updateDiet({ id: doc.id, section: 'foods', value: JSON.stringify(doc.foods) })
+
+  if (isSimulationOff()) {
+    updateDiet({
+      id: doc.id,
+      section: 'foods',
+      value: JSON.stringify(doc.foods)
+    })
+  }
 }
 
 /**
@@ -178,7 +197,14 @@ function handleFoodIncrementer({ parentId: id, value }) {
   const existingFood = doc.foods.find((f) => f.id === id)
   existingFood.quantity = value
   state.set('main-documents', [doc])
-  updateDiet({ id: doc.id, section: 'foods', value: JSON.stringify(doc.foods) })
+
+  if (isSimulationOff()) {
+    updateDiet({
+      id: doc.id,
+      section: 'foods',
+      value: JSON.stringify(doc.foods)
+    })
+  }
 }
 
 /**
@@ -188,7 +214,10 @@ function handleManualChange(manual) {
   const doc = state.get('main-documents')[0]
   doc.manual = manual
   state.set('main-documents', [doc])
-  updateDiet({ id: doc.id, section: 'manual', value: JSON.stringify(manual) })
+
+  if (isSimulationOff()) {
+    updateDiet({ id: doc.id, section: 'manual', value: JSON.stringify(manual) })
+  }
 }
 
 /**
@@ -199,11 +228,13 @@ function handleFoodBoxDelete({ id }) {
   doc.foods = doc.foods.filter((f) => f.id !== id)
   state.set('main-documents', [doc])
 
-  updateDiet({
-    id: doc.id,
-    section: 'foods',
-    value: JSON.stringify(doc.foods)
-  })
+  if (isSimulationOff()) {
+    updateDiet({
+      id: doc.id,
+      section: 'foods',
+      value: JSON.stringify(doc.foods)
+    })
+  }
 }
 
 /**

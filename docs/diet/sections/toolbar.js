@@ -4,6 +4,13 @@ import { createToolbar } from '../../assets/composites/toolbar.js'
 import { createIcon } from '../../assets/partials/icon.js'
 
 const css = `
+#simulate-diet.active {
+  background-color: var(--gray6);
+  color: var(--purple3);
+}
+.bg-while-sim {
+  background-color: var(--gray2);
+}
 `
 
 export function toolbar() {
@@ -43,6 +50,26 @@ function react(el) {
       'hidden',
       mode === 'left-panel'
     )
+    el.querySelector('#simulate-diet').classList.toggle(
+      'hidden',
+      mode === 'left-panel'
+    )
+  })
+
+  state.on('icon-click:simulate-diet', 'toolbar', () => {
+    const simIcon = el.querySelector('#simulate-diet')
+    simIcon.classList.toggle('active')
+
+    const simActive = simIcon.classList.contains('active')
+    el.querySelector('#copy-diet').classList.toggle('disabled', simActive)
+
+    document
+      .querySelector('body')
+      .classList.toggle('bg-while-sim', simIcon.classList.contains('active'))
+
+    if (!simActive) {
+      state.set('simulation-done')
+    }
   })
 }
 
@@ -69,6 +96,13 @@ function getControls() {
       id: 'copy-diet',
       classes: { primary: 'fa-clipboard', other: ['primary'] },
       title: 'Copy diet',
+      skipMenu: true,
+      mobileOnly: false
+    },
+    {
+      id: 'simulate-diet',
+      classes: { primary: 'fa-calculator', other: ['primary'] },
+      title: 'Simulate diet',
       skipMenu: true,
       mobileOnly: false
     }
