@@ -54,7 +54,7 @@ function getControls() {
     {
       id: 'add-diet',
       classes: { primary: 'fa-plus', other: ['primary'] },
-      title: 'Add daily entry',
+      title: 'Add daily diet',
       skipMenu: true,
       mobileOnly: false
     },
