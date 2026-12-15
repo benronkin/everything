@@ -9,15 +9,15 @@ const css = `
 export function toolbar() {
   injectStyle(css)
 
-  const controls = getControls()
+  // const controls = getControls()
 
-  let children
+  let children = getControls().map((c) => createIcon(c))
 
-  if (isMobile()) {
-    children = controls.filter((c) => c.skipMenu).map((c) => createIcon(c))
-  } else {
-    children = controls.filter((c) => !c.mobileOnly).map((c) => createIcon(c))
-  }
+  // if (isMobile()) {
+  //   children = controls.filter((c) => c.skipMenu).map((c) => createIcon(c))
+  // } else {
+  //   children = controls.filter((c) => !c.mobileOnly).map((c) => createIcon(c))
+  // }
 
   const el = createToolbar({
     className: 'container',
