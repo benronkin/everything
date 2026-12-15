@@ -74,19 +74,6 @@ function build(el) {
     })
   )
 
-  el.appendChild(
-    createHeader({ html: 'Bookmarks', type: 'h4', className: 'mt-30 mb-20' })
-  )
-
-  el.appendChild(
-    createTextarea({
-      name: 'bookmarks',
-      id: 'bookmarks',
-      className: 'w-100',
-      placeholder: 'Add bookmarks...'
-    })
-  )
-
   requestAnimationFrame(() => {
     const user = state.get('user')
     user && populateUser(user)
@@ -107,8 +94,6 @@ function populateUser(user) {
     user.first_name || 'nope'
 
   document.querySelector('[name="avatar"]').value = user.avatar || ''
-
-  document.querySelector('[name="bookmarks"]').setValue(user.bookmarks || '')
 }
 
 /**

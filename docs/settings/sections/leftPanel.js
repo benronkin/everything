@@ -33,14 +33,21 @@ function build(el) {
         html: 'Profile',
         classes: { icon: 'fa-circle-user' }
       })
+    }),
+    createListItem({
+      id: 'main-item-bookmarks',
+      html: createSpanGroup({
+        html: 'Bookmarks',
+        classes: { icon: 'fa-bookmark' }
+      })
+    }),
+    createListItem({
+      id: 'main-item-diet',
+      html: createSpanGroup({
+        html: 'Diet',
+        classes: { icon: 'fa-utensils' }
+      })
     })
-    // createListItem({
-    //   id: 'main-item-shop',
-    //   html: createSpanGroup({
-    //     html: 'Shopping',
-    //     classes: { icon: 'fa-shopping-cart' },
-    //   }),
-    // }),
   ])
 }
 

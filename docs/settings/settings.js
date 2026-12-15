@@ -4,6 +4,8 @@ import { createRightDrawer } from '../assets/partials/rightDrawer.js'
 import { leftPanel } from './sections/leftPanel.js'
 import { mainPanel } from './sections/mainPanel.js'
 import { toolbar } from './sections/toolbar.js'
+import { bookmarks } from './sections/bookmarks.js'
+import { diet } from './sections/diet.js'
 import { profile } from './sections/profile.js'
 import { createDiv } from '../assets/partials/div.js'
 import { createFooter } from '../assets/composites/footer.js'
@@ -65,11 +67,22 @@ async function build() {
  */
 function react() {
   state.on('item-click', 'settings', (id) => {
-    if (id === 'main-item-profile') {
-      state.set('app-mode', 'main-panel')
-      document.getElementById('settings-wrapper').insertHtml(profile())
-      return
+    let html
+
+    switch (id) {
+      case 'main-item-profile':
+        html = profile()
+        break
+      case 'main-item-bookmarks':
+        html = bookmarks()
+        break
+      case 'main-item-diet':
+        html = diet()
+        break
     }
+    state.set('app-mode', 'main-panel')
+    document.getElementById('settings-wrapper').insertHtml(html)
+    return
   })
 
   state.on('profile-avatar', 'settings', async (file) => {
@@ -88,9 +101,19 @@ function react() {
   })
 
   state.on('field-changed', 'settings', (el) => {
-    const field = el.name
-    const value = el.value
+    let field = el.name
+    let value = el.value
 
+    if (['calories', 'protein', 'fat', 'fiber'].includes(field)) {
+      field = 'diet'
+      const obj = {
+        calories: document.querySelector('[name=calories]').value,
+        protein: document.querySelector('[name=protein]').value,
+        fat: document.querySelector('[name=fat]').value,
+        fiber: document.querySelector('[name=fiber]').value
+      }
+      value = JSON.stringify(obj)
+    }
     switch (field) {
       default:
         updateUserField({ field, value })
