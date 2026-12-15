@@ -29,11 +29,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const urlParams = new URLSearchParams(window.location.search)
     const id = urlParams.get('id')
+    let date = urlParams.get('date')
+    if (date === 'today') {
+      date = new Date().toISOString().split('T')[0]
+    }
 
     let [{ foods, diet }, { user }] = await Promise.all([
-      fetchEntry(id),
+      fetchEntry({ id, date }),
       getMe()
     ])
+
+    if (!diet) {
+      window.location = './index.html?message=Diet+not+created'
+    }
 
     diet.foods = JSON.parse(diet.foods)
     diet.manual = JSON.parse(diet.manual)

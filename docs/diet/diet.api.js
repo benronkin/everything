@@ -22,8 +22,9 @@ export async function deleteEntry(id) {
 /**
  *
  */
-export async function fetchEntry(id) {
-  const resp = await getWebApp(`${url}/read-one?id=${id}`)
+export async function fetchEntry({ id, date }) {
+  const param = id ? `id=${id}` : `date=${date}`
+  const resp = await getWebApp(`${url}/read-one?${param}`)
   return resp
 }
 
