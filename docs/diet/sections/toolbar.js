@@ -69,7 +69,7 @@ function getControls() {
       id: 'copy-diet',
       classes: { primary: 'fa-clipboard', other: ['primary'] },
       title: 'Copy diet',
-      skipMenu: false,
+      skipMenu: true,
       mobileOnly: false
     }
   ]
