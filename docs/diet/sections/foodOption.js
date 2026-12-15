@@ -37,7 +37,9 @@ function build(el, options) {
     createDiv({ className: 'left-option-wrapper' })
   )
 
-  leftOptionWrapper.appendChild(createDiv({ html: options.title }))
+  leftOptionWrapper.appendChild(
+    createDiv({ className: 'option-title', html: options.title })
+  )
   leftOptionWrapper.appendChild(
     createDiv({
       html: `${options.calories} kcal / ${options.base_amount} ${options.base_unit}`,

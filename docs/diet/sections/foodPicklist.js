@@ -23,6 +23,7 @@ export function createFoodPicklist(el) {
 
   build(el)
   react(el)
+  listen(el)
 
   return el
 }
@@ -89,4 +90,28 @@ function react(el) {
       optionsWrapper.appendChild(createDishOption(dish))
     }
   })
+}
+
+/**
+ *
+ */
+function listen(el) {
+  el.querySelector('#search-foods-input').addEventListener(
+    'input',
+    handleFoodSearch
+  )
+}
+
+/**
+ *
+ */
+function handleFoodSearch(e) {
+  const query = e.target.value.trim().toLowerCase()
+
+  const options = document.querySelectorAll('.food-option-wrapper')
+
+  for (const option of options) {
+    const title = option.querySelector('.option-title').textContent
+    option.classList.toggle('hidden', !title.toLowerCase().includes(query))
+  }
 }
