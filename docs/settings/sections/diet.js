@@ -13,6 +13,9 @@ const css = `
   justify-content: space-between !important;
   max-width: 300px;
 }
+.input-with-label-wrapper input {
+  width: 100px;
+}
 `
 
 export function diet() {
@@ -36,7 +39,7 @@ function build(el) {
 
   el.appendChild(
     createInputWithLabel({
-      label: 'Max calories',
+      label: 'Max calories (kCal)',
       name: 'calories',
       className: 'mb-30'
     })
@@ -44,7 +47,7 @@ function build(el) {
 
   el.appendChild(
     createInputWithLabel({
-      label: 'Min protein',
+      label: 'Min protein (g)',
       name: 'protein',
       className: 'mb-30'
     })
@@ -52,7 +55,7 @@ function build(el) {
 
   el.appendChild(
     createInputWithLabel({
-      label: 'Max fat',
+      label: 'Max fat (g)',
       name: 'fat',
       className: 'mb-30'
     })
@@ -60,7 +63,7 @@ function build(el) {
 
   el.appendChild(
     createInputWithLabel({
-      label: 'Min fiber',
+      label: 'Min fiber (g)',
       name: 'fiber'
     })
   )
