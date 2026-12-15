@@ -195,10 +195,10 @@ function handleCopyDiet() {
       title: lf.title,
       quantity: df.quantity,
       base_unit: lf.base_unit,
-      calories: lf.calories * factor,
-      protein: lf.protein * factor,
-      fat: lf.fat * factor,
-      fiber: lf.fiber * factor
+      calories: Number((lf.calories * factor).toFixed(2)),
+      protein: Number((lf.protein * factor).toFixed(2)),
+      fat: Number((lf.fat * factor).toFixed(2)),
+      fiber: Number((lf.fiber * factor).toFixed(2))
     }
   })
 
