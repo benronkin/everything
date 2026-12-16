@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       } catch (error) {
         console.log(`Malformed dish foods JSON string:`)
         console.log(dish.foods)
+        console.log(error)
       }
     })
 
