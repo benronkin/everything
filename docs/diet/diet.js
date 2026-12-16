@@ -46,7 +46,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     diet.foods = JSON.parse(diet.foods)
 
     if (diet.foods.length) {
-      diet.foods.sort((a, b) => a.title.localeCompare(b.title))
+      diet.foods.sort((a, b) => {
+        if (!a.title) {
+          console.log(`Ttile is missing from:`)
+          console.log(a)
+          return true
+        }
+        return a.title.localeCompare(b.title)
+      })
     }
 
     diet.manual = JSON.parse(diet.manual)
