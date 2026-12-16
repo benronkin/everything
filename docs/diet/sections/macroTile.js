@@ -47,7 +47,6 @@ export function macroTile(top, bottom, color) {
 
   if (color) {
     el.classList.add(color)
-    console.log('el', el)
   }
 
   return el
