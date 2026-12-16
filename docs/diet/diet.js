@@ -200,12 +200,26 @@ function handleFoodOptionClick({ id, title, base_amount }) {
  *
  */
 function handleDishOptionClick({ foods }) {
+  const doc = state.get('main-documents')[0]
+
   for (let i = foods.length - 1; i >= 0; i--) {
     const { id, title, quantity } = foods[i]
-    handleFoodOptionClick({
-      id,
-      title,
-      base_amount: quantity
+    const existingFood = doc.foods.find((f) => f.id === id)
+
+    if (existingFood) {
+      existingFood.quantity += quantity
+    } else {
+      doc.foods.unshift({ id, title, quantity })
+    }
+  }
+
+  state.set('main-documents', [doc])
+
+  if (isSimulationOff()) {
+    updateDiet({
+      id: doc.id,
+      section: 'foods',
+      value: JSON.stringify(doc.foods)
     })
   }
 }
