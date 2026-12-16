@@ -43,9 +43,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       window.location = './index.html?message=Diet+not+created'
     }
 
-    diet.foods = JSON.parse(diet.foods).sort((a, b) =>
-      a.title.localeCompare(b.title)
-    )
+    diet.foods = JSON.parse(diet.foods)
+
+    if (diet.foods.length) {
+      diet.foods.sort((a, b) => a.title.localeCompare(b.title))
+    }
+
     diet.manual = JSON.parse(diet.manual)
 
     dishes = dishes.map((dish) => {
