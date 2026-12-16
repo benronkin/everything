@@ -59,7 +59,7 @@ function listen(el, { increment }) {
     handleIncrementClick(el, increment)
   )
 
-  el.querySelector('.incrementer-input').addEventListener('input', (e) =>
+  el.querySelector('.incrementer-input').addEventListener('change', (e) =>
     handleInputChange(e, el)
   )
 }
