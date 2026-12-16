@@ -56,8 +56,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     diet.manual = JSON.parse(diet.manual)
 
     dishes = dishes.map((dish) => {
-      dish.foods = JSON.parse(dish.foods)
-      return dish
+      try {
+        dish.foods = JSON.parse(dish.foods)
+        return dish
+      } catch (error) {
+        console.log(`Malformed dish foods JSON string:`)
+        console.log(dish.foods)
+      }
     })
 
     if (user.diet.length) {
