@@ -47,12 +47,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (diet.foods.length) {
       diet.foods.sort((a, b) => {
-        if (!a.title) {
-          console.log(`Ttile is missing from:`)
-          console.log(a)
-          return true
-        }
-        return a.title.localeCompare(b.title)
+        const aTitle = foods.find((f) => f.id === a.id).title
+        const bTitle = foods.find((f) => f.id === b.id).title
+        return aTitle.localeCompare(bTitle)
       })
     }
 
