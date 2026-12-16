@@ -27,7 +27,7 @@ const css = `
 /**
  *
  */
-export function macroTile(top, bottom, danger = false) {
+export function macroTile(top, bottom, color) {
   injectStyle(css)
 
   const topArr = top.split(' ')
@@ -45,8 +45,9 @@ export function macroTile(top, bottom, danger = false) {
     ]
   })
 
-  if (danger) {
-    el.classList.add('danger')
+  if (color) {
+    el.classList.add(color)
+    console.log('el', el)
   }
 
   return el

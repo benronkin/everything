@@ -73,7 +73,11 @@ function renderMacros(docs) {
   macros.forEach((m) => {
     const title = daysInMonth === 1 ? m.dayTitle : m.monthTitle
 
-    group.appendChild(macroTile(`${String(avgs[m.value])} ${m.unit}`, title))
+    const color = getMacroColor(m, avgs)
+
+    group.appendChild(
+      macroTile(`${String(avgs[m.value])} ${m.unit}`, title, color)
+    )
   })
 }
 
@@ -139,4 +143,69 @@ function totalFoodMacros(food, foods) {
     fiber: item.fiber * factor
   }
   return food
+}
+
+/**
+ *
+ */
+function getMacroColor(macro, consumed) {
+  let color = null
+
+  const user = state.get('user')
+  if (!user) {
+    // during build
+    return color
+  }
+
+  const { calories, protein, fat, fiber } = user.diet
+
+  if (macro.value === 'calories' && calories > 0) {
+    const ratio = consumed.calories / calories
+
+    if (ratio > 1) {
+      color = 'bg-red3'
+    } else if (ratio >= 0.9) {
+      color = 'bg-yellow3'
+    } else {
+      color = null
+    }
+  }
+
+  if (macro.value === 'protein' && protein > 0) {
+    const ratio = consumed.protein / protein
+
+    if (ratio < 0.5) {
+      color = 'bg-red2'
+    } else if (ratio < 1) {
+      color = 'bg-yellow3'
+    } else {
+      color = 'bg-teal2'
+    }
+  }
+
+  if (macro.value === 'fat' && fat > 0) {
+    const ratio = consumed.fat / fat
+
+    if (ratio > 1) {
+      color = 'bg-red3'
+    } else if (ratio >= 0.9) {
+      color = 'bg-yellow3'
+    } else {
+      color = null
+    }
+  }
+
+  if (macro.value === 'fiber' && fiber > 0) {
+    const ratio = consumed.fiber / fiber
+
+    if (ratio < 0.5) {
+      color = 'bg-red2'
+    } else if (ratio < 1) {
+      color = 'bg-yellow3'
+    } else {
+      color = null
+    }
+  }
+
+  return color
 }

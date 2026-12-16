@@ -1,7 +1,6 @@
 import { injectStyle } from '../../assets/js/ui.js'
 import { createHeader } from '../../assets/partials/header.js'
 import { createDiv } from '../../assets/partials/div.js'
-import { createTextarea } from '../../assets/partials/textarea.js'
 import { state } from '../../assets/js/state.js'
 import { createInputWithLabel } from '../../assets/partials/inputWithLabel.js'
 

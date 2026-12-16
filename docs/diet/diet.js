@@ -51,16 +51,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       return dish
     })
 
+    if (user.diet.length) {
+      user.diet = JSON.parse(user.diet)
+    } else {
+      user.diet = {}
+    }
+
     state.set('dishes', dishes)
 
     state.set(
       'foods',
       foods.sort((a, b) => a.title.localeCompare(b.title))
     )
+    state.set('user', user) // before main-docs for macros to color
     state.set('main-documents', [diet])
     state.set('app-mode', 'main-panel')
     state.set('active-doc', id)
-    state.set('user', user)
     state.set('default-page', 'diet')
 
     window.state = state // avail to browser console

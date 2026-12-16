@@ -36,10 +36,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       return d
     })
 
+    if (user.diet.length) {
+      user.diet = JSON.parse(user.diet)
+    } else {
+      user.diet = {}
+    }
+
     state.set('foods', foods)
+    state.set('user', user) // before main-docs for macros to color
     state.set('main-documents', diet)
     state.set('app-mode', 'left-panel')
-    state.set('user', user)
     state.set('default-page', 'journal')
 
     if (messageParam) {

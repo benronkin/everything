@@ -369,8 +369,68 @@ main {
 .bg-gray0 {
   background-color: var(--gray0) !important;
 }
+.bg-teal0 {
+  background-color: var(--teal0) !important;
+}
+.bg-teal1 {
+  background-color: var(--teal1) !important;
+}
+.bg-teal2 {
+  background-color: var(--teal2) !important;
+}
+.bg-teal3 {
+  background-color: var(--teal3) !important;
+}
+.bg-teal4 {
+  background-color: var(--teal4) !important;
+}
+.bg-teal5 {
+  background-color: var(--teal5) !important;
+}
+.bg-teal6 {
+  background-color: var(--teal6) !important;
+}
+.bg-red0 {
+  background-color: var(--red0) !important;
+}
+.bg-red1 {
+  background-color: var(--red1) !important;
+}
+.bg-red2 {
+  background-color: var(--red2) !important;
+}
+.bg-red3 {
+  background-color: var(--red3) !important;
+}
+.bg-red4 {
+  background-color: var(--red4) !important;
+}
+.bg-red5 {
+  background-color: var(--red5) !important;
+}
+.bg-red6 {
+  background-color: var(--red6) !important;
+}
+.bg-yellow0 {
+  background-color: var(--yellow0) !important;
+}
+.bg-yellow1 {
+  background-color: var(--yellow1) !important;
+}
+.bg-yellow2 {
+  background-color: var(--yellow2) !important;
+}
+.bg-yellow3 {
+  background-color: var(--yellow3) !important;
+}
+.bg-yellow4 {
+  background-color: var(--yellow4) !important;
+}
 .bg-yellow5 {
   background-color: var(--yellow5) !important;
+}
+.bg-yellow6 {
+  background-color: var(--yellow6) !important;
 }
 .bookmarks-section .span-group h5,
 .bookmarks-section .span-group i {
