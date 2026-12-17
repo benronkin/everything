@@ -194,13 +194,20 @@ function handleFoodOptionClick({ id, title, base_amount }) {
       value: JSON.stringify(doc.foods)
     })
   }
+
+  setMessage(`${title} added`)
 }
 
 /**
  *
  */
-function handleDishOptionClick({ foods }) {
-  const doc = state.get('main-documents')[0]
+function handleDishOptionClick({ title, foods }) {
+  const original = state.get('main-documents')[0]
+
+  const doc = {
+    ...original,
+    foods: original.foods.map((food) => ({ ...food }))
+  }
 
   for (let i = foods.length - 1; i >= 0; i--) {
     const { id, title, quantity } = foods[i]
@@ -222,6 +229,8 @@ function handleDishOptionClick({ foods }) {
       value: JSON.stringify(doc.foods)
     })
   }
+
+  setMessage(`${title} added`)
 }
 
 /**
