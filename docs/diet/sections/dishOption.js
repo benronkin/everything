@@ -36,6 +36,28 @@ function build(el, options) {
 
   leftOptionWrapper.appendChild(createDiv({ html: options.title }))
 
+  const foods = state.get('foods')
+  let { calories, protein } = options.foods.reduce(
+    (acc, ingredient) => {
+      const food = foods.find((f) => f.id === ingredient.id)
+      const factor = ingredient.quantity / food.base_amount
+      acc.calories += food.calories * factor
+      acc.protein += food.protein * factor
+      return acc
+    },
+    { calories: 0, protein: 0 }
+  )
+
+  calories = Math.round(calories)
+  protein = Math.round(protein)
+
+  leftOptionWrapper.appendChild(
+    createDiv({
+      html: `${calories} kcal · ${protein} g P · ${options.foods.length} foods`,
+      className: 'smaller c-gray3'
+    })
+  )
+
   const rightOptionWrapper = el.appendChild(
     createDiv({ className: 'right-option-wrapper' })
   )
