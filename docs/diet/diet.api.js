@@ -6,8 +6,8 @@ const url = `${state.const('APP_URL')}/diet`
 /**
  *
  */
-export async function createDiet() {
-  const resp = await getWebApp(`${url}/create`)
+export async function createDiet(date) {
+  const resp = await getWebApp(`${url}/create?date=${date}`)
   return resp
 }
 

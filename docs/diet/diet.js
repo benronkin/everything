@@ -1,4 +1,5 @@
 import { state } from '../assets/js/state.js'
+import { getTodayString } from '../assets/js/utils.js'
 import { nav } from './sections/nav.js'
 import { toolbar } from './sections/toolbar.js'
 import { createRightDrawer } from '../assets/partials/rightDrawer.js'
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const id = urlParams.get('id')
     let date = urlParams.get('date')
     if (date === 'today') {
-      date = new Date().toISOString().split('T')[0]
+      date = getTodayString()
     }
 
     let [{ foods, diet, dishes }, { user }] = await Promise.all([

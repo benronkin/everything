@@ -1,4 +1,5 @@
 import { state } from '../assets/js/state.js'
+import { getTodayString } from '../assets/js/utils.js'
 import { nav } from './sections/nav.js'
 import { toolbar } from './sections/toolbar.js'
 import { createRightDrawer } from '../assets/partials/rightDrawer.js'
@@ -96,7 +97,8 @@ async function reactCreateDiet({ id: btnId }) {
 
   setMessage('Creating a new diet entry...')
 
-  const { item, error } = await createDiet()
+  const date = getTodayString() // ensure server uses client's timezone
+  const { item, error } = await createDiet(date)
 
   if (error) {
     console.error(`Diet server error: ${error}`)
