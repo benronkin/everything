@@ -73,13 +73,14 @@ function addChildren(el, docs) {
  *
  */
 function getDateString(doc) {
-  const dateString = new Intl.DateTimeFormat('en-US', {
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(doc.date)
+
+  return new Intl.DateTimeFormat('en-US', {
     weekday: 'short',
     day: '2-digit',
-    month: 'short'
+    month: 'short',
+    timeZone: dateOnly ? 'UTC' : undefined
   }).format(new Date(doc.date))
-
-  return dateString
 }
 
 /**
