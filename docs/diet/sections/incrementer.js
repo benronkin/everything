@@ -1,5 +1,5 @@
 import { state } from '../../assets/js/state.js'
-import { injectStyle } from '../../assets/js/ui.js'
+import { injectStyle, setMessage } from '../../assets/js/ui.js'
 import { createDiv } from '../../assets/partials/div.js'
 import { createIcon } from '../../assets/partials/icon.js'
 import { createInput } from '../../assets/partials/input.js'
@@ -80,6 +80,13 @@ function handleIncrementClick(el, increment) {
  *
  */
 function handleInputChange(e, el) {
-  const value = e.target.value
+  const input = e.target.value.trim()
+  const value = Number(input)
+
+  if (input === '' || !Number.isFinite(value)) {
+    setMessage('Enter a valid number')
+    e.target.focus()
+    return
+  }
   state.set('incrementer-changed', { value, parentId: el.dataset.parentId })
 }
