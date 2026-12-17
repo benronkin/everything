@@ -293,7 +293,7 @@ function handleCopyDiet() {
     const factor = df.quantity / lf.base_amount
     return {
       title: lf.title,
-      note: lf.note,
+      note: lf.note || '',
       quantity: Number(df.quantity),
       base_unit: lf.base_unit,
       calories: Number((lf.calories * factor).toFixed(2)),
@@ -303,10 +303,15 @@ function handleCopyDiet() {
     }
   })
 
-  copy.push({
-    title: 'Manual entry',
-    ...doc.manual
-  })
+  if (doc.manual && Object.values(doc.manual).some(Boolean)) {
+    for (const k of Object.keys(doc.manual)) {
+      doc.manual[k] = doc.manual[k] || 0
+    }
+    copy.push({
+      title: 'Manual entry',
+      ...doc.manual
+    })
+  }
 
   navigator.clipboard.writeText(JSON.stringify(copy)).catch((err) => {
     console.error('Clipboard write failed:', err)
