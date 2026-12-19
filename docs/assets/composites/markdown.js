@@ -72,6 +72,7 @@ textarea {
 }
 .markdown-viewer h1 {
   margin: 30px 0 15px;
+  font-weight: 300;
 }
 .markdown-viewer h2 {
   margin: 30px 0 15px;
