@@ -75,6 +75,16 @@ function build(el) {
       value: manual?.fiber || ''
     })
   )
+
+  el.appendChild(
+    createInputWithLabel({
+      id: 'input-note',
+      label: 'Note',
+      placeholder: 'Describe this manual entry...',
+      className: 'mt-30',
+      value: manual?.note || ''
+    })
+  )
 }
 
 /**
@@ -94,7 +104,8 @@ function handleInput(el) {
     calories: parseInt(el.querySelector('#input-calories').value),
     protein: parseInt(el.querySelector('#input-protein').value),
     fat: parseInt(el.querySelector('#input-fat').value),
-    fiber: parseInt(el.querySelector('#input-fiber').value)
+    fiber: parseInt(el.querySelector('#input-fiber').value),
+    note: el.querySelector('#input-note').value
   }
 
   state.set('manual-changed', manual)
