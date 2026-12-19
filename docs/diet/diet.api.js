@@ -39,6 +39,14 @@ export async function getDiet() {
 /**
  *
  */
+export async function getDiet5Days() {
+  const resp = await getWebApp(`${url}/read-five`)
+  return resp
+}
+
+/**
+ *
+ */
 export async function updateDiet({ id, section, value }) {
   const resp = postWebAppJson(`${url}/update`, {
     id,

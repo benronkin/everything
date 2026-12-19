@@ -9,7 +9,7 @@ import { createFooter } from '../assets/composites/footer.js'
 import { handleTokenQueryParam } from '../assets/js/io.js'
 import { getMe } from '../users/users.api.js'
 import { setMessage } from '../assets/js/ui.js'
-import { createDiet, getDiet } from './diet.api.js'
+import { createDiet, getDiet5Days } from './diet.api.js'
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {
@@ -29,7 +29,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     react()
 
-    let [{ foods, diet }, { user }] = await Promise.all([getDiet(), getMe()])
+    let [{ foods, diet }, { user }] = await Promise.all([
+      getDiet5Days(),
+      getMe()
+    ])
 
     diet = diet.map((d) => {
       d.foods = JSON.parse(d.foods)

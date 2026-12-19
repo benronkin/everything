@@ -27,11 +27,7 @@ export function leftPanel() {
 }
 
 function build(el) {
-  const monthYear = new Intl.DateTimeFormat('en-US', {
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date())
-  el.appendChild(createHeader({ html: monthYear, type: 'h4' }))
+  el.appendChild(createHeader({ html: getPageTitle(), type: 'h4' }))
 
   const macrosEl = macros()
   macrosEl.classList.add('mt-20')
@@ -49,4 +45,21 @@ function build(el) {
   )
 
   el.appendChild(mainDocumentsList())
+}
+
+/**
+ *
+ */
+function getPageTitle(period = 'five-days') {
+  if (period === 'five-days') {
+    return 'LAST FIVE DAYS'
+  }
+
+  if (period === 'month') {
+    const monthYear = new Intl.DateTimeFormat('en-US', {
+      month: 'long',
+      year: 'numeric'
+    }).format(new Date())
+    return monthYear
+  }
 }
