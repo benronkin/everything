@@ -2,6 +2,7 @@ import { state } from '../../assets/js/state.js'
 import { injectStyle } from '../../assets/js/ui.js'
 import { createHeader } from '../../assets/partials/header.js'
 import { createInputWithLabel } from '../../assets/partials/inputWithLabel.js'
+import { createTextareaWithLabel } from '../../assets/partials/textareaWithLabel.js'
 
 const css = `
 `
@@ -77,8 +78,8 @@ function build(el) {
   )
 
   el.appendChild(
-    createInputWithLabel({
-      id: 'input-note',
+    createTextareaWithLabel({
+      id: 'textarea-note',
       label: 'Note',
       placeholder: 'Describe this manual entry...',
       className: 'mt-30',
@@ -94,6 +95,9 @@ function listen(el) {
   el.querySelectorAll('input').forEach((input) =>
     input.addEventListener('input', () => handleInput(el))
   )
+  el.querySelector('#textarea-note').addEventListener('input', () =>
+    handleInput(el)
+  )
 }
 
 /**
@@ -105,7 +109,7 @@ function handleInput(el) {
     protein: parseInt(el.querySelector('#input-protein').value),
     fat: parseInt(el.querySelector('#input-fat').value),
     fiber: parseInt(el.querySelector('#input-fiber').value),
-    note: el.querySelector('#input-note').value
+    note: el.querySelector('#textarea-note').value
   }
 
   state.set('manual-changed', manual)
