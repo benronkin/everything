@@ -1,6 +1,6 @@
 :root {
   --transition-duration: 0.3s;
-  --maxWidth: 500px;
+  --maxWth: 500px;
   --nav-height: 75px;
   --sidebar-width: 220px;
 }
@@ -36,14 +36,14 @@ select {
   line-height: inherit;
 }
 h1 {
-  font-size: 1.7rem;
+  font-size: 1.8rem;
 }
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
 }
 h3,
 h3 i {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 h4,
 h4 i {
