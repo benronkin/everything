@@ -72,11 +72,12 @@ textarea {
 }
 .markdown-viewer h1 {
   margin: 30px 0 15px;
-  font-weight: 400;
+  font-weight: 500;
 }
 .markdown-viewer h2 {
   margin: 30px 0 15px;
-  font-weight: 300;
+  font-weight: 400;
+  color: var(--gray4);
 }
 .markdown-viewer h3 {
   margin: 30px 0 15px;
