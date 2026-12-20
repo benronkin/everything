@@ -292,6 +292,7 @@ function handleFoodBoxDelete({ id }) {
 function handleFieldChanged({ id, value }) {
   if (id !== 'textarea-note') return
   const doc = state.get('main-documents')[0]
+  doc.note = value
   state.set('main-documents', [doc])
   setMessage(`Diet note updated`)
 
