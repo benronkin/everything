@@ -260,6 +260,8 @@ function handleManualChange(manual) {
   doc.manual = manual
   state.set('main-documents', [doc])
 
+  setMessage(`Manual entry updated`)
+
   if (isSimulationOff()) {
     updateDiet({ id: doc.id, section: 'manual', value: JSON.stringify(manual) })
   }
