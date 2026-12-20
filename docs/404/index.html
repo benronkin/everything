@@ -14,7 +14,8 @@
     <link rel="stylesheet" href="../assets/css/all.css" />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <link rel="stylesheet" href="../assets/css/theme.css" />
-    <link rel="shortcut icon" href="../assets/img/favicon.ico" />
+    <link rel="icon" type="image/png" href="../assets/img/owl.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/owl.svg" />
     <title></title>
   </head>
   <body class="dark-mode">
@@ -39,7 +40,7 @@
             setMessage({
               type: 'danger',
               message: 'Authentication failed',
-              position: 'BOTTOM_RIGHT',
+              position: 'BOTTOM_RIGHT'
             })
             document.querySelector('#main-panel').classList.remove('hidden')
             return
@@ -55,21 +56,21 @@
         body.classList.add('dark-mode')
 
         const wrapperEl = createDiv({
-          className: 'wrapper',
+          className: 'wrapper'
         })
         body.prepend(wrapperEl)
 
         wrapperEl.appendChild(
           createNav({
             title:
-              '<i class="fa-solid fa-face-grin-squint-tears"></i> Where are we?',
-          }),
+              '<i class="fa-solid fa-face-grin-squint-tears"></i> Where are we?'
+          })
         )
 
         wrapperEl.appendChild(createDiv({ id: 'for-grid-dont-delete' }))
 
         const columnsWrapperEl = createDiv({
-          className: 'columns-wrapper',
+          className: 'columns-wrapper'
         })
         wrapperEl.appendChild(columnsWrapperEl)
 
@@ -77,9 +78,9 @@
           createDiv({
             id: 'main-panel',
             html: [
-              createHeader({ html: 'This page does not exist.', type: 'h3' }),
-            ],
-          }),
+              createHeader({ html: 'This page does not exist.', type: 'h3' })
+            ]
+          })
         )
 
         columnsWrapperEl.appendChild(createRightDrawer())
