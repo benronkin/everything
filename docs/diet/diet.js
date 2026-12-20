@@ -331,6 +331,8 @@ function handleCopyDiet() {
     })
   }
 
+  copy.push({ note: doc.note || 'No note was entered' })
+
   navigator.clipboard.writeText(JSON.stringify(copy)).catch((err) => {
     console.error('Clipboard write failed:', err)
   })
