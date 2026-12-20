@@ -142,10 +142,10 @@ function totalMacros(doc) {
       return acc
     },
     {
-      calories: doc?.manual.calories || 0,
-      protein: doc?.manual.protein || 0,
-      fat: doc?.manual.fat || 0,
-      fiber: doc?.manual.fiber || 0
+      calories: doc.manual?.calories || 0,
+      protein: doc.manual?.protein || 0,
+      fat: doc.manual?.fat || 0,
+      fiber: doc.manual?.fiber || 0
     }
   )
 
