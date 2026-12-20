@@ -31,6 +31,7 @@ export function createIncrementer(obj) {
   el.dataset.parentId = obj.parentId || 'parent_id_missing'
 
   build(el, obj)
+  react()
   listen(el, obj)
 
   return el
@@ -50,6 +51,13 @@ function build(el, { value }) {
 /**
  *
  */
+function react() {
+  state.on('field-changed', 'incrementer', handleInputChange)
+}
+
+/**
+ *
+ */
 function listen(el, { increment }) {
   increment = increment || 1
   el.querySelector('.fa-minus').addEventListener('click', () =>
@@ -57,10 +65,6 @@ function listen(el, { increment }) {
   )
   el.querySelector('.fa-plus').addEventListener('click', () =>
     handleIncrementClick(el, increment)
-  )
-
-  el.querySelector('.incrementer-input').addEventListener('change', (e) =>
-    handleInputChange(e, el)
   )
 }
 
@@ -79,14 +83,17 @@ function handleIncrementClick(el, increment) {
 /**
  *
  */
-function handleInputChange(e, el) {
-  const input = e.target.value.trim()
+function handleInputChange(el) {
+  const input = el.value.trim()
   const value = Number(input)
 
   if (input === '' || !Number.isFinite(value)) {
     setMessage('Enter a valid number')
-    e.target.focus()
+    el.focus()
     return
   }
-  state.set('incrementer-changed', { value, parentId: el.dataset.parentId })
+
+  const parent = el.closest('.incrementer')
+
+  state.set('incrementer-changed', { value, parentId: parent.dataset.parentId })
 }

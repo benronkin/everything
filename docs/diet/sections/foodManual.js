@@ -14,7 +14,7 @@ export function createFoodManual(el) {
   injectStyle(css)
 
   build(el)
-  listen(el)
+  react(el)
 
   return el
 }
@@ -91,13 +91,8 @@ function build(el) {
 /**
  *
  */
-function listen(el) {
-  el.querySelectorAll('input').forEach((input) =>
-    input.addEventListener('change', () => handleInput(el))
-  )
-  el.querySelector('#textarea-note').addEventListener('change', () =>
-    handleInput(el)
-  )
+function react(el) {
+  state.on('field-changed', 'foodManual', () => handleInput(el))
 }
 
 /**
