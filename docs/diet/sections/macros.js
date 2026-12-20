@@ -179,7 +179,7 @@ function getMacroColor(macro, consumed) {
     } else if (ratio < 1) {
       color = 'bg-yellow3'
     } else {
-      color = 'bg-teal2'
+      color = null
     }
   }
 
