@@ -3,6 +3,7 @@ import { createNavAvatar } from '../partials/navAvatar.js'
 import { createDiv } from '../partials/div.js'
 import { createIcon } from '../partials/icon.js'
 import { createAnchor } from '../partials/anchor.js'
+import { createSpan } from '../partials/span.js'
 import { state } from '../js/state.js'
 
 const css = `
@@ -113,20 +114,26 @@ function build(el, obj) {
   })
   breadcrumbs.appendChild(firstRightChevron)
 
-  const primaryIconLink = createAnchor({
-    url: './index.html',
-    html: createIcon({ classes: { primary: obj.primaryIcon } }),
-    className: 'purple'
-  })
-  breadcrumbs.appendChild(primaryIconLink)
+  if (obj.secondaryIcon) {
+    const primaryIconLink = createAnchor({
+      url: './index.html',
+      html: createIcon({ classes: { primary: obj.primaryIcon } }),
+      className: 'purple'
+    })
+    breadcrumbs.appendChild(primaryIconLink)
+  } else {
+    const div = createDiv({
+      html: [
+        createIcon({ classes: { primary: obj.primaryIcon, other: ['mr-10'] } }),
+        createSpan({ html: obj.primaryText })
+      ]
+    })
 
-  const primaryTextLink = createAnchor({
-    url: './index.html',
-    html: obj.primaryText,
-    className: 'text-link purple'
-  })
-
-  if (!obj.secondaryIcon) {
+    const primaryTextLink = createAnchor({
+      url: './index.html',
+      html: div,
+      className: 'text-link purple'
+    })
     breadcrumbs.appendChild(primaryTextLink)
     return
   }
