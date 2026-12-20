@@ -93,9 +93,9 @@ function build(el) {
  */
 function listen(el) {
   el.querySelectorAll('input').forEach((input) =>
-    input.addEventListener('input', () => handleInput(el))
+    input.addEventListener('change', () => handleInput(el))
   )
-  el.querySelector('#textarea-note').addEventListener('input', () =>
+  el.querySelector('#textarea-note').addEventListener('change', () =>
     handleInput(el)
   )
 }
