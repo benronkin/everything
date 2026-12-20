@@ -29,8 +29,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     react()
 
+    const today = getTodayString() // ensure server uses client's timezone
+
     let [{ foods, diet }, { user }] = await Promise.all([
-      getDiet5Days(),
+      getDiet5Days(today),
       getMe()
     ])
 

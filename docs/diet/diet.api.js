@@ -39,8 +39,11 @@ export async function getDiet() {
 /**
  *
  */
-export async function getDiet5Days() {
-  const resp = await getWebApp(`${url}/read-five`)
+export async function getDiet5Days(today) {
+  if (!today) {
+    throw new Error(`getDiet5Days requires today's date`)
+  }
+  const resp = await getWebApp(`${url}/read-five?today=${today}`)
   return resp
 }
 
