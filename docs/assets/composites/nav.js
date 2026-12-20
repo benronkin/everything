@@ -114,6 +114,12 @@ function build(el, obj) {
   })
   breadcrumbs.appendChild(firstRightChevron)
 
+  let primaryTextLink = createAnchor({
+    url: './index.html',
+    html: obj.primaryText,
+    className: 'text-link purple'
+  })
+
   if (obj.secondaryIcon) {
     // create only the icon
     const primaryIconLink = createAnchor({
@@ -131,7 +137,7 @@ function build(el, obj) {
       ]
     })
 
-    const primaryTextLink = createAnchor({
+    primaryTextLink = createAnchor({
       url: './index.html',
       html: div,
       className: 'text-link purple'
