@@ -115,6 +115,7 @@ function build(el, obj) {
   breadcrumbs.appendChild(firstRightChevron)
 
   if (obj.secondaryIcon) {
+    // create only the icon
     const primaryIconLink = createAnchor({
       url: './index.html',
       html: createIcon({ classes: { primary: obj.primaryIcon } }),
@@ -122,6 +123,7 @@ function build(el, obj) {
     })
     breadcrumbs.appendChild(primaryIconLink)
   } else {
+    // create both icon and text inside a div with a link
     const div = createDiv({
       html: [
         createIcon({ classes: { primary: obj.primaryIcon, other: ['mr-10'] } }),
