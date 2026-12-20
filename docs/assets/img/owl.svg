@@ -1,0 +1,21 @@
+<svg xmlns="http://w3.org" viewBox="0 0 100 100" width="32" height="32">
+  <defs>
+    <mask id="owl-face">
+      <rect width="100" height="100" fill="white" />
+      <!-- Heart-shaped facial disc cutout (100% transparent) -->
+      <path fill="black" d="M52,32 C46,20 21,20 21,44 C21,62 36,70 52,70 C68,70 82,62 82,44 C82,20 58,20 52,32 Z" />
+    </mask>
+  </defs>
+
+  <!-- Main owl silhouette (head, sweeping brow horns, and angled shoulder) -->
+  <path fill="#7C3AED" mask="url(#owl-face)" d="M0,100 L0,91 L18,65 C8,52 9,32 17,21 C15,11 8,5 0,4 C13,1 25,4 32,10 C45,4 59,4 72,10 C79,4 90,1 100,4 C92,6 86,12 84,21 C94,34 94,55 83,68 C91,78 96,89 100,100 Z" />
+
+  <!-- Left happy crescent eye -->
+  <path fill="#7C3AED" d="M28,45 C31,32 47,32 48,47 C41,49 34,48 28,45 Z" />
+
+  <!-- Right happy crescent eye -->
+  <path fill="#7C3AED" d="M56,47 C57,32 73,32 76,45 C70,48 63,49 56,47 Z" />
+
+  <!-- Small curved beak -->
+  <path fill="#7C3AED" d="M48.5,53 C51,52.5 53.5,52.5 55.5,53 C56,57 54,60 52,61.5 C50,60 48,57 48.5,53 Z" />
+</svg>
