@@ -158,6 +158,8 @@ function react() {
 
   state.on('manual-changed', 'diet', handleManualChange)
 
+  state.on('field-changed', 'diet', handleFieldChanged)
+
   state.on('icon-click:copy-diet', 'diet', handleCopyDiet)
 
   state.on('simulation-done', 'diet', () => {
@@ -282,6 +284,18 @@ function handleFoodBoxDelete({ id }) {
       value: JSON.stringify(doc.foods)
     })
   }
+}
+
+/**
+ *
+ */
+function handleFieldChanged({ id, value }) {
+  if (id !== 'textarea-note') return
+  const doc = state.get('main-documents')[0]
+  state.set('main-documents', [doc])
+  setMessage(`Diet note updated`)
+
+  updateDiet({ id: doc.id, section: 'note', value })
 }
 
 /**

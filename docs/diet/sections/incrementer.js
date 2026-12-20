@@ -87,6 +87,11 @@ function handleInputChange(el) {
   const input = el.value.trim()
   const value = Number(input)
 
+  if (!el.classList.contains('incremeneter')) {
+    // was called on a non-incrementer field, like note
+    return
+  }
+
   if (input === '' || !Number.isFinite(value)) {
     setMessage('Enter a valid number')
     el.focus()

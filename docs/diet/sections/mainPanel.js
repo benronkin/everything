@@ -5,6 +5,7 @@ import { createFoodBox } from './foodBox.js'
 import { createHeader } from '../../assets/partials/header.js'
 import { createInputGroup } from '../../assets/partials/inputGroup.js'
 import { createManualBox } from './manualBox.js'
+import { createTextareaWithLabel } from '../../assets/partials/textareaWithLabel.js'
 import { macros } from './macros.js'
 import { createSpan } from '../../assets/partials/span.js'
 import { dangerZone } from './dangerZone.js'
@@ -105,6 +106,16 @@ function react(el) {
         foodBoxesWrapper.appendChild(createManualBox(manual))
       }
     }
+
+    foodBoxesWrapper.appendChild(
+      createTextareaWithLabel({
+        id: 'textarea-note',
+        label: 'Note',
+        placeholder: 'Provide diet info...',
+        className: 'mt-30',
+        value: doc.note || ''
+      })
+    )
 
     // show filled elements
     el.classList.remove('hidden')
