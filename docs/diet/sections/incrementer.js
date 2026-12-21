@@ -87,7 +87,9 @@ function handleInputChange(el) {
   const input = el.value.trim()
   const value = Number(input)
 
-  if (!el.classList.contains('incremeneter')) {
+  const parent = el.closest('.incrementer')
+
+  if (!parent) {
     // was called on a non-incrementer field, like note
     return
   }
@@ -98,7 +100,8 @@ function handleInputChange(el) {
     return
   }
 
-  const parent = el.closest('.incrementer')
-
-  state.set('incrementer-changed', { value, parentId: parent.dataset.parentId })
+  state.set('incrementer-changed', {
+    value,
+    parentId: parent.dataset.parentId
+  })
 }
