@@ -181,6 +181,8 @@ async function handleFieldChange(el) {
     return
   }
 
+  if (section === 'title') document.title = value
+
   const id = state.get('active-doc')
   const docs = [...state.get('main-documents')]
   const idx = docs.findIndex((d) => d.id === id)

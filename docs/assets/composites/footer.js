@@ -27,7 +27,7 @@ footer span {
 
 const html = `
 <div class="container">
-  <span>Version: </span><span id="version-number">7.0.21</span>
+  <span>Version: </span><span id="version-number">7.0.22</span>
 </div>
 `
 

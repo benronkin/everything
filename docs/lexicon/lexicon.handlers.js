@@ -120,6 +120,8 @@ export async function handleFieldChange(el) {
   const sec = el.name
   const value = el.value
 
+  if (section === 'title') document.title = value
+
   // 1. update main-documents
   const docs = state.get('main-documents')
   const idx1 = docs.findIndex((d) => d.title === title)

@@ -179,6 +179,8 @@ async function handleFieldChange(el) {
     return
   }
 
+  if (section === 'title') document.title = value
+
   const id = state.get('active-doc')
 
   const { error, message } = await updateItem({ id, section, value })

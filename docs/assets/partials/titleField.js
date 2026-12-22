@@ -25,7 +25,7 @@ const css = `
 export function createTitleField(options) {
   injectStyle(css)
 
-  const { classes, className = null, fieldType = 'input' } = options
+  const { classes, className = null } = options
 
   if (className || classes & (typeof classes !== 'object')) {
     throw new Error(
@@ -34,6 +34,18 @@ export function createTitleField(options) {
   }
 
   const el = createDiv({ className: 'title-field-wrapper' })
+
+  build(el, options)
+
+  return el
+}
+
+/**
+ *
+ */
+function build(el, options) {
+  const { fieldType = 'input' } = options
+
   const fieldWrapper =
     fieldType === 'input'
       ? createInputGroup(options)
@@ -42,5 +54,4 @@ export function createTitleField(options) {
   fieldWrapper.querySelector('input')?.classList.add('title-field')
   fieldWrapper.querySelector('textarea')?.classList.add('title-field')
   el.appendChild(fieldWrapper)
-  return el
 }

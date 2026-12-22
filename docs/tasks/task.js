@@ -301,6 +301,8 @@ async function handleFieldChange(el) {
       return
     }
 
+    if (section === 'title') document.title = value
+
     const { error } = await updateTask({ id, section, value })
     if (error) {
       throw new Error(error)
