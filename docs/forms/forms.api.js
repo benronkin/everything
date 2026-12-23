@@ -1,7 +1,7 @@
 import { state } from '../assets/js/state.js'
-import { getWebApp, postWebAppJson, postWebAppForm } from '../assets/js/io.js'
+import { getWebApp, postWebAppJson } from '../assets/js/io.js'
 
-const url = `${state.const('APP_URL')}/journal`
+const url = `${state.const('APP_URL')}/forms`
 
 /**
  *
@@ -26,8 +26,14 @@ export async function deleteEntry(id, password) {
  *
  */
 export async function fetchDefaults() {
-  const { defaults, error } = await getWebApp(`${url}/defaults/read`)
-  return { defaults, error }
+  // const resp = await getWebApp(`${url}/defaults/read`)
+  const resp = {
+    id: 'ev001',
+    form_id: 'health',
+    response: {},
+    user_id: '1'
+  }
+  return { entry: resp }
 }
 
 /**

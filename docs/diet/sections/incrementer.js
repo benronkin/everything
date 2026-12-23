@@ -31,11 +31,13 @@ export function createIncrementer(obj) {
   el.dataset.parentId = obj.parentId || 'parent_id_missing'
 
   build(el, obj)
-  react()
   listen(el, obj)
 
   return el
 }
+
+// need not repeat every time an incrementer is created
+state.on('field-changed', 'incrementer', handleInputChange)
 
 /**
  *
@@ -46,13 +48,6 @@ function build(el, { value }) {
   el.appendChild(createInput({ className: 'incrementer-input', value }))
 
   el.appendChild(createIcon({ classes: { primary: 'fa-plus' } }))
-}
-
-/**
- *
- */
-function react() {
-  state.on('field-changed', 'incrementer', handleInputChange)
 }
 
 /**
