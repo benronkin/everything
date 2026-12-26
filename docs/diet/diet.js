@@ -312,7 +312,6 @@ function handleCopyDiet() {
     const factor = df.quantity / lf.base_amount
     const doc = {
       title: lf.title,
-      note: lf.note || '',
       quantity: Number(df.quantity),
       base_unit: lf.base_unit,
       calories: Number((lf.calories * factor).toFixed(2)),
