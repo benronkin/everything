@@ -310,7 +310,7 @@ function handleCopyDiet() {
   const copy = doc.foods.map((df) => {
     const lf = foodsLookup.find((_) => _.id === df.id)
     const factor = df.quantity / lf.base_amount
-    return {
+    const doc = {
       title: lf.title,
       note: lf.note || '',
       quantity: Number(df.quantity),
@@ -320,6 +320,10 @@ function handleCopyDiet() {
       fat: Number((lf.fat * factor).toFixed(2)),
       fiber: Number((lf.fiber * factor).toFixed(2))
     }
+
+    lf.note && (doc.note = lf.note)
+
+    return doc
   })
 
   if (doc.manual && Object.values(doc.manual).some(Boolean)) {
