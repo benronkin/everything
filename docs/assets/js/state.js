@@ -8,7 +8,7 @@ export const state = {
   _data: {},
   _listeners: {},
   _constants: {
-    APP_URL: prodUrl,
+    APP_URL: prodUrl
   },
 
   const(key) {
@@ -91,5 +91,5 @@ export const state = {
 
   setDefaultPage(mode) {
     localStorage.setItem('mode', mode)
-  },
+  }
 }

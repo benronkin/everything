@@ -14,7 +14,7 @@ export function createFoodManual(el) {
   injectStyle(css)
 
   build(el)
-  react(el)
+  listen(el)
 
   return el
 }
@@ -79,7 +79,7 @@ function build(el) {
 
   el.appendChild(
     createTextareaWithLabel({
-      id: 'textarea-note',
+      id: 'textarea-manual-note',
       label: 'Note',
       placeholder: 'Describe this manual entry...',
       className: 'mt-30',
@@ -91,8 +91,10 @@ function build(el) {
 /**
  *
  */
-function react(el) {
-  state.on('field-changed', 'foodManual', () => handleInput(el))
+function listen(el) {
+  el.querySelectorAll('input, textarea').forEach((field) => {
+    field.addEventListener('change', () => handleInput(el))
+  })
 }
 
 /**
@@ -100,11 +102,11 @@ function react(el) {
  */
 function handleInput(el) {
   const manual = {
-    calories: parseInt(el.querySelector('#input-calories').value),
-    protein: parseInt(el.querySelector('#input-protein').value),
-    fat: parseInt(el.querySelector('#input-fat').value),
-    fiber: parseInt(el.querySelector('#input-fiber').value),
-    note: el.querySelector('#textarea-note').value
+    calories: parseInt(el.querySelector('#input-calories').value) || 0,
+    protein: parseInt(el.querySelector('#input-protein').value) || 0,
+    fat: parseInt(el.querySelector('#input-fat').value) || 0,
+    fiber: parseInt(el.querySelector('#input-fiber').value) || 0,
+    note: el.querySelector('#textarea-manual-note').value
   }
 
   state.set('manual-changed', manual)

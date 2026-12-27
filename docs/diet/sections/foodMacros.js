@@ -36,7 +36,6 @@ export function createFoodMacros(options) {
   options.id && (el.dataset.parentId = options.id)
 
   build(el, options)
-  react(el, options)
 
   return el
 }
@@ -54,20 +53,6 @@ function build(el, options) {
     // foodMacros is built after inital main docs are set, hence:
     populateFoodMacros(el)
   }
-}
-
-/**
- *
- */
-function react(el, options) {
-  state.on('main-documents', 'foodMacros', () => {
-    if (!options.id) {
-      populateManualMacros(el, options)
-    } else {
-      // foodMacros is built after inital main docs are set, hence:
-      populateFoodMacros(el)
-    }
-  })
 }
 
 /**
@@ -102,7 +87,8 @@ function populateFoodMacros(el) {
  */
 function populateManualMacros(el, manual) {
   const { calories, protein, fat, fiber } = manual
-  el.querySelector('.food-macro-header').innerHTML = `${calories}`
+
+  el.querySelector('.food-macro-header').innerHTML = `${calories ?? 0}`
   el.querySelector('.food-macro-span').innerHTML =
-    `${protein} · ${fat} · ${fiber} g`
+    `${protein ?? 0} · ${fat ?? 0} · ${fiber ?? 0} g`
 }
