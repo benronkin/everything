@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!diet) {
       window.location = './index.html?message=Diet+not+created'
+      return
     }
 
     diet.foods = JSON.parse(diet.foods)
