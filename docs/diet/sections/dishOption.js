@@ -34,7 +34,9 @@ function build(el, options) {
     createDiv({ className: 'left-option-wrapper' })
   )
 
-  leftOptionWrapper.appendChild(createDiv({ html: options.title }))
+  leftOptionWrapper.appendChild(
+    createDiv({ className: 'option-title', html: options.title })
+  )
 
   const foods = state.get('foods')
   let { calories, protein } = options.foods.reduce(

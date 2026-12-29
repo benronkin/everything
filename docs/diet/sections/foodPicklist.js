@@ -5,6 +5,7 @@ import { createRadioGroup } from '../../assets/partials/radioGroup.js'
 import { createSearchBox } from '../../assets/partials/searchbox.js'
 import { createFoodOption } from './foodOption.js'
 import { createDishOption } from './dishOption.js'
+// import { createDishOptionExpandable } from './dishOptionExpandable.js'
 
 const css = `
 .foods-dishes-group {

@@ -88,6 +88,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     window.state = state // avail to browser console
 
+    // document.getElementById('add-food').click()
+    // document.getElementById('dishes-radio').click()
+    // document.querySelector('.fa-chevron-down').click()
+
     setMessage()
   } catch (error) {
     setMessage(error.message, { type: 'danger' })
@@ -199,6 +203,7 @@ function handleFoodOptionClick({ id, title, base_amount }) {
     })
   }
 
+  document.getElementById('search-foods-input').value = ''
   setMessage(`${title} added`)
 }
 
@@ -234,6 +239,7 @@ function handleDishOptionClick({ title, foods }) {
     })
   }
 
+  document.getElementById('search-foods-input').value = ''
   setMessage(`${title} added`)
 }
 
